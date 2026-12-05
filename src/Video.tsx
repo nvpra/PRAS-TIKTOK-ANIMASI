@@ -68,7 +68,7 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
  const fadeIn=interpolate(frame,[0,12],[0,1],{extrapolateRight:"clamp"});
  const fadeOut=interpolate(frame,[durationInFrames-12,durationInFrames],[1,0],{extrapolateLeft:"clamp"});
  const opacity=Math.min(fadeIn,fadeOut);
- const zoom=interpolate(frame,[0,durationInFrames],[1.05,1.14],{extrapolateRight:"clamp"});
+ const progress=frame/Math.max(1,durationInFrames);\n const cameraZoom=1.08+Math.sin(progress*Math.PI*2)*.075;\n const zoom=1.08+Math.sin(progress*Math.PI*2)*.055;
  const bars=Array.from({length:32},(_,i)=>8+Math.abs(Math.sin(frame*.13+i*.8))*30);
  return <AbsoluteFill style={{background:"#080b16",opacity,fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
   <AbsoluteFill style={{transform:`scale(${zoom})`,background:"radial-gradient(ellipse at 50% 35%,#242b48 0%,#101526 55%,#070912 100%)"}}/>
@@ -82,7 +82,7 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
    <div style={{fontSize:data.title.length>16?62:82,fontWeight:950,lineHeight:1.02,letterSpacing:-2,color:"#fff",textShadow:`0 8px 35px ${data.color}55`}}>{data.title}</div>
    <div style={{width:120,height:7,borderRadius:9,background:data.color,margin:"22px auto 0",boxShadow:`0 0 22px ${data.color}`}}/>
   </div>
-  <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:`translate(${Math.sin(frame*.025)*12}px,${Math.cos(frame*.03)*9}px) scale(${1+Math.sin(frame*.04)*.018})`,opacity:1,zIndex:1,filter:`drop-shadow(0 24px 35px ${data.color}30)`}}>
+  <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:`translate(${Math.sin(frame*.025)*12}px,${Math.cos(frame*.03)*9}px) scale(${cameraZoom})`,transformOrigin:"50% 50%",opacity:1,zIndex:1,filter:`drop-shadow(0 24px 35px ${data.color}30)`}}>
    <SceneArt index={index} color={data.color} frame={frame} activeWord={narrationWords[index].find((w:any)=>frame/fps>=w.start&&frame/fps<w.end)?.text||""}/>
   </div>
   <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:1,transform:`translateY(${Math.sin(frame*.045)*3}px)`}}>
