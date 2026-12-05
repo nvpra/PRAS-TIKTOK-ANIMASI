@@ -78,8 +78,8 @@ const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index
   <AbsoluteFill style={{transform:`scale(${zoom})`,background:"radial-gradient(ellipse at 50% 38%,#26304b 0%,#101526 58%,#070912 100%)"}}/>
   <div style={{position:"absolute",inset:0,opacity:.12,backgroundImage:"linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px)",backgroundSize:"78px 78px"}}/>
   <div style={{position:"absolute",top:48,left:72,right:72,display:"flex",justifyContent:"space-between",alignItems:"center",zIndex:5}}>
-   <div style={{fontSize:27,fontWeight:950,letterSpacing:4,color:"#fff"}}>OTAK<span style={{color:"#ffd43b"}}>DUIT</span></div>
    <div style={{fontSize:20,fontWeight:800,color:"#ffffffaa"}}>{String(index+1).padStart(2,"0")} / 06</div>
+   <div style={{fontSize:25,fontWeight:950,letterSpacing:3,color:"#ffffffc0"}}>OTAKDUIT</div>
   </div>
   <div style={{position:"absolute",top:175,left:90,right:90,textAlign:"center",transform:`translateY(${interpolate(enter,[0,1],[36,0])}px) scale(${interpolate(enter,[0,1],[.94,1])})`,zIndex:3}}>
    <div style={{fontSize:24,fontWeight:900,letterSpacing:5,color:data.color,marginBottom:18}}>{data.kicker}</div>
@@ -100,7 +100,6 @@ const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index
    {bars.map((h,i)=><div key={i} style={{flex:1,height:h,borderRadius:8,background:data.color,opacity:.3+Math.abs(Math.sin(frame/8+i))*.65}}/>)}
   </div>
  </AbsoluteFill>;
-};
 export const Video:React.FC=()=> <AbsoluteFill style={{background:"#080b16"}}>
  {scenes.map((scene,index)=>{const from=narrationDurations.slice(0,index).reduce((a,b)=>a+b,0);const duration=narrationDurations[index];return <Sequence key={index} from={from} durationInFrames={duration}><Audio src={staticFile(`narration-${index+1}.mp3`)} volume={1}/><Audio src={staticFile(`sfx-${index+1}.wav`)} volume={0.16}/><Scene data={scene} index={index}/></Sequence>;})}
 </AbsoluteFill>;
