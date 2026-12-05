@@ -13,12 +13,10 @@ const scenes = [
 ];
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:string}> = ({words,frame,fps,color})=>{
- const t=Math.max(0,frame/fps-0.18); // majukan highlight 180 ms agar tidak tertinggal dari ucapan
- // Ikuti timestamp awal setiap kata dari audio TTS. Kata tidak dipertahankan
- // saat jeda; pergantian highlight terjadi tepat ketika kata berikutnya dimulai.
- let active=words.findIndex(w=>t>=w.start&&t<w.end);
- return <div style={{minHeight:154,maxWidth:880,margin:"0 auto",display:"flex",justifyContent:"center",alignContent:"center",alignItems:"center",flexWrap:"wrap",columnGap:12,rowGap:5,fontSize:39,lineHeight:1.22,fontWeight:900,textAlign:"center",letterSpacing:-.7}}>
- {words.map((w,i)=>{const on=i===active;return <span key={i} style={{display:"inline-block",padding:"5px 1px",borderRadius:11,color:on?"#ffd43b":"#fff",background:"transparent",textShadow:on?"0 0 18px #ffd43b":"0 3px 14px #000",boxShadow:"none"}}>{w.text}</span>;})}
+ const t=Math.max(0,frame/fps-0.18);
+ const active=words.find(w=>t>=w.start&&t<w.end);
+ return <div style={{minHeight:154,maxWidth:880,margin:"0 auto",display:"flex",justifyContent:"center",alignItems:"center",fontSize:64,lineHeight:1.15,fontWeight:950,textAlign:"center",letterSpacing:-1}}>
+  {active&&<span style={{display:"inline-block",padding:"8px 14px",borderRadius:14,color:"#ffd43b",textShadow:"0 0 22px #ffd43b"}}>{active.text}</span>}
  </div>;
 };
 
