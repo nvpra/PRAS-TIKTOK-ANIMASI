@@ -3,6 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+concurrency:
+  group: otak-duit-video-render
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
