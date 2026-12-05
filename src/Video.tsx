@@ -4,12 +4,12 @@ import {narrationDurations} from "./narrationDurations";
 import {narrationWords} from "./narrationWords";
 
 const scenes = [
- {title:"YOUTUBE",kicker:"DUNIA DIGITAL",subtitle:"PELUANG BESAR DI ERA DIGITAL",color:"#ff3158",icon:"▶",tag:"MULAI DARI SATU VIDEO"},
- {title:"UANG DARI VIDEO?",kicker:"PELUANG KREATOR",subtitle:"KARYA BISA MENGHASILKAN",color:"#27d7ff",icon:"$",tag:"KARYA BISA BERNILAI"},
- {title:"PELUANG BESAR",kicker:"RUANG BERKREASI",subtitle:"BELAJAR • BERBAGI • BERKARYA",color:"#b58aff",icon:"✦",tag:"TEMUKAN IDEMU"},
- {title:"TIDAK SEMUDAH ITU",kicker:"FAKTA DI BALIK LAYAR",subtitle:"KREATIVITAS + KONSISTENSI",color:"#ffc247",icon:"↗",tag:"PROSES BUTUH WAKTU"},
- {title:"JANGAN MENYERAH",kicker:"BANGUN KEPERCAYAAN",subtitle:"BUAT KONTEN BERMANFAAT",color:"#36e69a",icon:"♥",tag:"UTAMAKAN MANFAAT"},
- {title:"MULAI SEKARANG!",kicker:"PESAN UNTUK KAMU",subtitle:"TERUS BERKARYA",color:"#ff3158",icon:"➤",tag:"PRAS STUDIO • CREATE MORE"}
+ {title:"HP JADI UANG",kicker:"PELUANG DARI RUMAH",subtitle:"SATU HP • BANYAK PELUANG",color:"#27d7ff",icon:"▣",tag:"MULAI DARI GENGGAMANMU"},
+ {title:"JUALAN ONLINE",kicker:"CARA PERTAMA",subtitle:"RESELLER • PRODUK • MARKETPLACE",color:"#ffc247",icon:"▤",tag:"JUALAN TANPA STOK SENDIRI"},
+ {title:"UNTUNG DARI SELISIH",kicker:"CARA KERJA RESELLER",subtitle:"SUPPLIER KIRIM • KAMU DAPAT UNTUNG",color:"#36e69a",icon:"Rp",tag:"ATUR HARGA DENGAN TEPAT"},
+ {title:"JADI KREATOR",kicker:"CARA KEDUA",subtitle:"TIKTOK • YOUTUBE • KARYA",color:"#ff3158",icon:"▶",tag:"BUAT VIDEO YANG KAMU KUASAI"},
+ {title:"BUKAN KAYA INSTAN",kicker:"INGAT INI",subtitle:"KONSISTENSI DAN KESABARAN",color:"#b58aff",icon:"↗",tag:"HASIL BUTUH PROSES"},
+ {title:"MULAI HARI INI",kicker:"LANGKAH NYATA",subtitle:"PILIH SATU • KERJAKAN SETIAP HARI",color:"#27d7ff",icon:"➤",tag:"HP-MU BISA JADI AWAL PENGHASILAN"}
 ];
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:string}> = ({words,frame,fps,color})=>{
