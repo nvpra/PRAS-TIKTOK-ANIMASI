@@ -14,8 +14,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          python -m pip install --upgrade pip
+          pip install edge-tts
+      - name: Generate natural Indonesian male narration
+        run: |
+          mkdir -p public
+          edge-tts --voice id-ID-ArdiNeural --file scripts/narration.txt --write-media public/narration.mp3
       - name: Render MP4
         run: npm run render
       - name: Upload MP4
