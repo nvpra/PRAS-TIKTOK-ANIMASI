@@ -1,4 +1,4 @@
-name: Render Three OTAK DUIT TikTok Videos
+name: Render OTAK DUIT TikTok
 on:
   workflow_dispatch:
   push:
@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install FFmpeg for MP4 verification
+      - name: Install FFmpeg
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg
@@ -25,27 +25,23 @@ jobs:
         run: |
           npm install
           python -m pip install --upgrade pip
-          pip install mutagen faster-whisper
-      - name: Download AI narration and align every word
+          pip install mutagen faster-whisper gTTS
+      - name: Generate Indonesian narration and word timestamps
         run: python scripts/generate_audio.py
       - name: Generate sound effects
         run: python scripts/generate_sfx.py
-      - name: Render all three vertical videos
+      - name: Render vertical video
         run: |
           mkdir -p out
-          npx remotion render src/index.ts DanaDarurat out/otak-duit-dana-darurat.mp4
-          npx remotion render src/index.ts GayaHidupHemat out/otak-duit-gaya-hidup-hemat.mp4
-          npx remotion render src/index.ts RahasiaMenabung out/otak-duit-rahasia-menabung.mp4
-      - name: Verify MP4 files
+          npx remotion render src/index.ts PayLater out/otak-duit-paylater.mp4
+      - name: Verify MP4
         run: |
-          for file in out/*.mp4; do
-            test -s "$file"
-            ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of default=noprint_wrappers=1 "$file"
-          done
-      - name: Upload finished MP4 files
+          test -s out/otak-duit-paylater.mp4
+          ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of default=noprint_wrappers=1 out/otak-duit-paylater.mp4
+      - name: Upload MP4
         uses: actions/upload-artifact@v4
         with:
-          name: otak-duit-3-tiktok-mp4
-          path: out/*.mp4
+          name: otak-duit-paylater-tiktok
+          path: out/otak-duit-paylater.mp4
           if-no-files-found: error
           retention-days: 7
