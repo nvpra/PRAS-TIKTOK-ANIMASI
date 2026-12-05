@@ -59,7 +59,7 @@ const Illustration:React.FC<{index:number;color:string;frame:number}> = ({index,
   </g>
  </svg>;
 };
-const Scene:React.FC<{data:any;index:number;words:readonly Word[]}> = ({data,index})=>{
+const Scene:React.FC<{data:any;index:number;words:readonly Word[]}> = ({data,index,words})=>{
  const frame=useCurrentFrame(); const {fps,durationInFrames}=useVideoConfig();
  const enter=spring({frame,fps,config:{damping:18,stiffness:85}});
  const opacity=Math.min(interpolate(frame,[0,14],[0,1],{extrapolateRight:"clamp"}),interpolate(frame,[durationInFrames-14,durationInFrames],[1,0],{extrapolateLeft:"clamp"}));
