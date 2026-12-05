@@ -13,7 +13,7 @@ const scenes = [
 ];
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:string}> = ({words,frame,fps,color})=>{
- const t=Math.max(0,frame/fps-0.18);
+ const t=frame/fps;
  const active=words.find(w=>t>=w.start&&t<w.end);
  return <div style={{minHeight:154,maxWidth:880,margin:"0 auto",display:"flex",justifyContent:"center",alignItems:"center",fontSize:64,lineHeight:1.15,fontWeight:950,textAlign:"center",letterSpacing:-1}}>
   {active&&<span style={{display:"inline-block",padding:"8px 14px",borderRadius:14,color:"#ffd43b",textShadow:"0 0 22px #ffd43b"}}>{active.text}</span>}
@@ -67,7 +67,7 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
    <div style={{width:120,height:7,borderRadius:9,background:data.color,margin:"22px auto 0",boxShadow:`0 0 22px ${data.color}`}}/>
   </div>
   <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:"none",opacity:1,zIndex:1}}>
-   <SceneArt index={index} color={data.color} frame={frame} activeWord={narrationWords[index].find((w:any)=>Math.max(0,frame/fps-0.18)>=w.start&&Math.max(0,frame/fps-0.18)<w.end)?.text||""}/>
+   <SceneArt index={index} color={data.color} frame={frame} activeWord={narrationWords[index].find((w:any)=>frame/fps>=w.start&&frame/fps<w.end)?.text||""}/>
   </div>
   <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:1}}>
    <div style={{fontSize:25,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:20}}>{data.subtitle}</div>
