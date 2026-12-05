@@ -24,7 +24,9 @@ const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:stri
 const SceneArt:React.FC<{index:number;color:string;frame:number;activeWord:string}> = ({index,color,frame,activeWord})=>{
  const common={stroke:color,strokeWidth:10,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,fill:"none"};
  const word=activeWord.toLowerCase().replace(/[^a-z0-9]/g,"");
- const pulse=1+Math.sin(frame*.12)*.045;\n const drift=Math.sin(frame*.035)*18;\n const pop=1+Math.max(0,Math.sin(frame*.22))*.12;
+ const pulse=1+Math.sin(frame*.12)*.045;
+ const drift=Math.sin(frame*.035)*18;
+ const pop=1+Math.max(0,Math.sin(frame*.22))*.12;
  const coinOn=/uang|penghasilan|pendapatan|gaji|menghasilkan|monetisasi/.test(word);
  const graphOn=/penghasilan|tumbuh|naik|sukses|kesuksesan|peluang/.test(word);
  const phoneOn=/video|karya|kreator|youtube|konten|penonton/.test(word);
@@ -38,7 +40,8 @@ const SceneArt:React.FC<{index:number;color:string;frame:number;activeWord:strin
  {index===4&&<g {...common}><circle cx="245" cy="100" r="43"/><circle cx="455" cy="100" r="43"/><circle cx="350" cy="65" r="48"/><path d="M145 285c0-65 42-100 100-100s100 35 100 100M355 285c0-65 42-100 100-100s100 35 100 100M245 285c0-80 45-125 105-125s105 45 105 125"/></g>}
  {index===5&&<g {...common}><rect x="230" y="60" width="240" height="180" rx="28"/><circle cx="350" cy="150" r="55"/><path d="M350 95l35 55-35 55-35-55z"/><path d="M265 260h170"/></g>}
  </g>
- {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${75+(i*79+frame*.55)%560} ${35+((i*47+frame*.9)%285)})`} opacity={.18+Math.abs(Math.sin(frame*.035+i))*.32}><circle r={3+(i%3)*2} fill={color}/><circle r={10+(i%3)*4} fill="none" stroke={color} strokeWidth="1.5"/></g>)}\n {coinOn&&<g transform={`translate(${130+Math.sin(frame*.08)*16} ${90+Math.cos(frame*.11)*20}) rotate(${frame*7}) scale(${pop})`}><circle r="35" fill="#f4c542" stroke="#fff0a6" strokeWidth="5"/><text textAnchor="middle" y="11" fontSize="24" fontWeight="900" fill="#5a3b00">Rp</text></g>}
+ {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${75+(i*79+frame*.55)%560} ${35+((i*47+frame*.9)%285)})`} opacity={.18+Math.abs(Math.sin(frame*.035+i))*.32}><circle r={3+(i%3)*2} fill={color}/><circle r={10+(i%3)*4} fill="none" stroke={color} strokeWidth="1.5"/></g>)}
+ {coinOn&&<g transform={`translate(${130+Math.sin(frame*.08)*16} ${90+Math.cos(frame*.11)*20}) rotate(${frame*7}) scale(${pop})`}><circle r="35" fill="#f4c542" stroke="#fff0a6" strokeWidth="5"/><text textAnchor="middle" y="11" fontSize="24" fontWeight="900" fill="#5a3b00">Rp</text></g>}
  {graphOn&&<path d={`M70 290 L170 ${250-Math.sin(frame*.1)*8} L270 210 L370 160 L470 105 L600 35`} fill="none" stroke="#46e69a" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="700" strokeDashoffset={Math.max(0,700-frame*5)}/>}
  {phoneOn&&<g transform={`translate(570 210) rotate(${Math.sin(frame*.8)*3}) scale(${1+Math.max(0,Math.sin(frame*.16))*.06})`}><rect x="-36" y="-65" width="72" height="130" rx="13" fill="#121a2d" stroke="#fff" strokeWidth="5"/><rect x="-27" y="-48" width="54" height="90" rx="5" fill={color}/><circle cy="52" r="4" fill="#fff"/></g>}
  {storeOn&&<g transform={`translate(${85+drift*.25} 80) scale(${1+Math.sin(frame*.09)*.035})`}><path d="M0 50h110v110H0z" fill="#f4c542" stroke="#fff" strokeWidth="5"/><path d="M-10 50l20-42h90l20 42z" fill={color} stroke="#fff" strokeWidth="5"/><path d="M38 160v-58h35v58" stroke="#fff" strokeWidth="5" fill="none"/></g>}
