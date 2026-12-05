@@ -17,6 +17,11 @@ export const MoneyLeakVisual:React.FC<{index:number;color:string;frame:number}> 
    {index===7&&<g>{rect(220,60,760,340,"#17243d")}{coin(420,220,85)}{label(700,160,"EMOSI",44,"#ff9cad")}{label(700,230,"BUKAN ALASAN",34)}{label(700,290,"CHECKOUT",40,color)}</g>}
    {index===8&&<g>{rect(220,60,760,340,"#17243d")}{[0,1,2,3].map(n=><g key={n}>{rect(300+n*155,150,125,125,["#246b52","#315a80","#76522d","#634b82"][n])}{label(362+n*155,225,String(n+1),50)}</g>)}{label(600,345,"4 MINGGU EVALUASI",36)}</g>}
    {index===9&&<g>{<path d="M600 45l235 95v135c0 100-100 165-235 215-135-50-235-115-235-215V140z" fill="#174838" stroke={color} strokeWidth="12"/>}<path d="M485 250l80 75 155-160" fill="none" stroke="#fff" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round"/>{label(600,400,"UANG PUNYA TUJUAN",36)}</g>}
+   {index===10&&<g>
+    <path d="M600 35l250 100v145c0 110-100 180-250 225-150-45-250-115-250-225V135z" fill="#174838" stroke={color} strokeWidth="12"/>
+    <path d="M475 255l85 80 170-175" fill="none" stroke="#fff" strokeWidth="28" strokeLinecap="round" strokeLinejoin="round"/>
+    {label(600,435,"UANG PUNYA TUJUAN",38)}
+   </g>}
   </g>
  </svg>;
 };
