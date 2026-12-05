@@ -36,4 +36,5 @@ make("sfx-7.wav", [(330,.25),(660,.3),(990,.18)], .72, .02)       # social pulse
 make("sfx-8.wav", [(180,.25),(360,.25),(720,.2)], .95, .05, 420)  # money drop
 make("sfx-9.wav", [(440,.25),(660,.25),(880,.2)], .8, .015)       # reset chime
 make("sfx-10.wav", [(392,.25),(523,.25),(784,.22)], 1.1, .01)     # closing resolve
-print("10 sound effects generated")
+make("sfx-11.wav", [(523,.25),(659,.25),(1046,.22)], 1.2, .01) # final brand resolve
+print("11 sound effects generated")
