@@ -1,8 +1,6 @@
 name: Render OTAK DUIT TikTok
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
 permissions:
   contents: read
 jobs:
