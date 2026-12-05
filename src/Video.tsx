@@ -13,10 +13,10 @@ const scenes = [
 ];
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:string}> = ({words,frame,fps,color})=>{
- const t=frame/fps+0.18; // kompensasi keterlambatan highlight 180 ms
+ const t=Math.max(0,frame/fps-0.18); // majukan highlight 180 ms agar tidak tertinggal dari ucapan
  // Ikuti timestamp awal setiap kata dari audio TTS. Kata tidak dipertahankan
  // saat jeda; pergantian highlight terjadi tepat ketika kata berikutnya dimulai.
- let active=words.findIndex((w,i)=>t>=w.start&&t<(words[i+1]?.start ?? w.end));
+ let active=words.findIndex(w=>t>=w.start&&t<w.end);
  return <div style={{minHeight:154,maxWidth:880,margin:"0 auto",display:"flex",justifyContent:"center",alignContent:"center",alignItems:"center",flexWrap:"wrap",columnGap:12,rowGap:5,fontSize:39,lineHeight:1.22,fontWeight:900,textAlign:"center",letterSpacing:-.7}}>
  {words.map((w,i)=>{const on=i===active;return <span key={i} style={{display:"inline-block",padding:"5px 1px",borderRadius:11,color:on?"#ffd43b":"#fff",background:"transparent",textShadow:on?"0 0 18px #ffd43b":"0 3px 14px #000",boxShadow:"none"}}>{w.text}</span>;})}
  </div>;
@@ -69,7 +69,7 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
    <div style={{width:120,height:7,borderRadius:9,background:data.color,margin:"22px auto 0",boxShadow:`0 0 22px ${data.color}`}}/>
   </div>
   <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:"none",opacity:1,zIndex:1}}>
-   <SceneArt index={index} color={data.color} frame={frame} activeWord={narrationWords[index].find((w:any)=>frame/fps>=w.start&&frame/fps<w.end)?.text||""}/>
+   <SceneArt index={index} color={data.color} frame={frame} activeWord={narrationWords[index].find((w:any)=>Math.max(0,frame/fps-0.18)>=w.start&&Math.max(0,frame/fps-0.18)<w.end)?.text||""}/>
   </div>
   <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:1}}>
    <div style={{fontSize:25,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:20}}>{data.subtitle}</div>
