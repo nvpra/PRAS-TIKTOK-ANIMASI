@@ -10,7 +10,7 @@ durations = []
 for i, text in enumerate(scenes, start=1):
     target = public / f"narration-{i}.mp3"
     subprocess.run([
-        "edge-tts", "--voice", "id-ID-ArdiNeural", "--rate", "-18%",
+        "edge-tts", "--voice", "id-ID-ArdiNeural", "--rate=-18%",
         "--text", text, "--write-media", str(target)
     ], check=True)
     seconds = MP3(str(target)).info.length
