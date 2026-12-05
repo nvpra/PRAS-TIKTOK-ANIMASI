@@ -58,7 +58,7 @@ const Illustration:React.FC<{index:number;color:string;frame:number}> = ({index,
     <text x="615" y="230" textAnchor="middle" fontSize="28" fill="#fff">Gadget</text><text x="615" y="290" textAnchor="middle" fontSize="28" fill="#fff">Belanja</text><text x="615" y="350" textAnchor="middle" fontSize="28" fill="#fff">Cicilan</text>
    </g>}
    {index===5&&<g>
-    {[0,1,2,3,4].map((n)=><rect key={n} x={150+n*125} y={395-n*55} width="86" height={85+n*55} rx="14" fill={n===4?"#36d6a0":"#276b84"} stroke="#fff" strokeWidth="4"/>}
+    {[0,1,2,3,4].map((n)=><rect key={n} x={150+n*125} y={395-n*55} width="86" height={85+n*55} rx="14" fill={n===4?"#36d6a0":"#276b84"} stroke="#fff" strokeWidth="4"/>)}
     <path d="M155 315l145-45 120 10 115-105 115-20 100-95" fill="none" stroke="#ffd43b" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round"/>
     <path d="M720 60h45v45" fill="none" stroke="#ffd43b" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round"/>
     {coin(450,125,48)}
