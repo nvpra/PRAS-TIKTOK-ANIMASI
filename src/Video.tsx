@@ -81,8 +81,7 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
   <div style={{position:"absolute",bottom:120,left:70,right:70,height:46,display:"flex",alignItems:"center",gap:5,zIndex:3}}>
    {bars.map((h,i)=><div key={i} style={{flex:1,height:h,borderRadius:8,background:data.color,opacity:.3+Math.abs(Math.sin(frame/8+i))*.65}}/>)}
   </div>
-  <div style={{position:"absolute",bottom:76,left:70,right:70,height:6,background:"#ffffff30",borderRadius:9,zIndex:4,overflow:"hidden"}}><div style={{width:`${Math.min(100,frame/durationInFrames*100)}%`,height:"100%",background:data.color}}/></div>
-  <div style={{position:"absolute",bottom:30,left:70,right:70,display:"flex",justifyContent:"space-between",color:"#ffffff88",fontSize:16,fontWeight:800,letterSpacing:3,zIndex:3}}><span>IDEA • CERITA • AKSI</span><span>VERTICAL VIDEO</span></div>
+
  </AbsoluteFill>;
 };
 
