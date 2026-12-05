@@ -1,4 +1,4 @@
-name: Render TikTok MP4
+name: Render Three OTAK DUIT TikTok Videos
 on:
   workflow_dispatch:
   push:
@@ -8,7 +8,7 @@ permissions:
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -21,25 +21,27 @@ jobs:
         run: |
           npm install
           python -m pip install --upgrade pip
-          pip install edge-tts mutagen
-      - name: 1. Create normal-speed narration first
+          pip install mutagen faster-whisper
+      - name: Download AI narration and align every word
+        run: python scripts/generate_audio.py
+      - name: Generate sound effects
+        run: python scripts/generate_sfx.py
+      - name: Render all three vertical videos
         run: |
-          mkdir -p public
-          python scripts/generate_audio.py
-          python scripts/generate_sfx.py
-      - name: Save narration audio separately
+          mkdir -p out
+          npx remotion render src/index.ts DanaDarurat out/otak-duit-dana-darurat.mp4
+          npx remotion render src/index.ts GayaHidupHemat out/otak-duit-gaya-hidup-hemat.mp4
+          npx remotion render src/index.ts RahasiaMenabung out/otak-duit-rahasia-menabung.mp4
+      - name: Verify MP4 files
+        run: |
+          for file in out/*.mp4; do
+            test -s "$file"
+            ffprobe -v error -show_entries format=duration -show_entries stream=width,height -of default=noprint_wrappers=1 "$file"
+          done
+      - name: Upload finished MP4 files
         uses: actions/upload-artifact@v4
         with:
-          name: pras-tiktok-audio
-          path: public/narration-*.mp3
-          if-no-files-found: error
-          retention-days: 7
-      - name: 2. Render video to match audio timeline
-        run: npm run render
-      - name: 3. Upload finished MP4
-        uses: actions/upload-artifact@v4
-        with:
-          name: pras-tiktok-mp4
-          path: out/pras-tiktok.mp4
+          name: otak-duit-3-tiktok-mp4
+          path: out/*.mp4
           if-no-files-found: error
           retention-days: 7

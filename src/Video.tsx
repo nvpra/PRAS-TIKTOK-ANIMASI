@@ -2,15 +2,8 @@ import React from "react";
 import {AbsoluteFill, Sequence, Audio, staticFile, interpolate, spring, useCurrentFrame, useVideoConfig} from "remotion";
 import {narrationDurations} from "./narrationDurations";
 import {narrationWords} from "./narrationWords";
+import {videos} from "./videoData";
 
-const scenes = [
- {title:"GAJI KECIL?", kicker:"BUKAN AKHIR SEGALANYA", subtitle:"MASA DEPAN BISA BERUBAH", color:"#ffd43b", tag:"MULAI DARI SEKARANG"},
- {title:"CATAT PENGELUARAN", kicker:"LANGKAH PERTAMA", subtitle:"JAJAN • ONGKIR • LANGGANAN", color:"#36d6a0", tag:"TEMUKAN KEBOCORAN UANG"},
- {title:"SISIHKAN DI AWAL", kicker:"LANGKAH KEDUA", subtitle:"MULAI DARI 5 PERSEN", color:"#ffc247", tag:"JANGAN TUNGGU SISA"},
- {title:"TAMBAH KEMAMPUAN", kicker:"LANGKAH KETIGA", subtitle:"BELAJAR • BERKARYA • HASILKAN", color:"#58c8ff", tag:"BUKA PELUANG BARU"},
- {title:"HINDARI UTANG KONSUMTIF", kicker:"JAGA PENGHASILANMU", subtitle:"BEDAKAN BUTUH DAN INGIN", color:"#ff718a", tag:"JANGAN TERJEBAK CICILAN"},
- {title:"ATUR UANGMU HARI INI", kicker:"PESAN OTAK DUIT", subtitle:"KEBIASAAN KECIL • DAMPAK BESAR", color:"#ffd43b", tag:"CERDAS MENGELOLA UANG"}
-];
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number}> = ({words,frame,fps})=>{
  const t=frame/fps; const active=words.find(w=>t>=w.start&&t<w.end);
@@ -66,11 +59,11 @@ const Illustration:React.FC<{index:number;color:string;frame:number}> = ({index,
   </g>
  </svg>;
 };
-const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index})=>{
+const Scene:React.FC<{data:any;index:number;words:readonly Word[]}> = ({data,index})=>{
  const frame=useCurrentFrame(); const {fps,durationInFrames}=useVideoConfig();
  const enter=spring({frame,fps,config:{damping:18,stiffness:85}});
  const opacity=Math.min(interpolate(frame,[0,14],[0,1],{extrapolateRight:"clamp"}),interpolate(frame,[durationInFrames-14,durationInFrames],[1,0],{extrapolateLeft:"clamp"}));
- const time=frame/fps, words=narrationWords[index] as readonly Word[];
+ const time=frame/fps;
  const pulse=words.reduce((peak,w)=>Math.max(peak,Math.max(0,1-Math.abs(time-w.start)/.38)),0);
  const zoom=1.02+pulse*.075;
  return <AbsoluteFill style={{background:"#080b16",opacity,fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
@@ -101,6 +94,19 @@ const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index
  </AbsoluteFill>;
 };
 const sixtyFour=64;
-export const Video:React.FC=()=> <AbsoluteFill style={{background:"#080b16"}}>
- {scenes.map((scene,index)=>{const from=narrationDurations.slice(0,index).reduce((a,b)=>a+b,0);const duration=narrationDurations[index];return <Sequence key={index} from={from} durationInFrames={duration}><Audio src={staticFile(`narration-${index+1}.mp3`)} volume={1}/><Audio src={staticFile(`sfx-${index+1}.wav`)} volume={0.12}/><Scene data={scene} index={index}/></Sequence>;})}
-</AbsoluteFill>;
+export const Video:React.FC<{videoIndex:number}>=({videoIndex})=>{
+ const data=videos[videoIndex];
+ const durations=narrationDurations[videoIndex];
+ const words=narrationWords[videoIndex];
+ return <AbsoluteFill style={{background:"#080b16"}}>
+  {data.scenes.map((scene,index)=>{
+   const from=durations.slice(0,index).reduce((a,b)=>a+b,0);
+   const duration=durations[index];
+   return <Sequence key={index} from={from} durationInFrames={duration}>
+    <Audio src={staticFile(`video-${videoIndex+1}-narration-${index+1}.mp3`)} volume={1}/>
+    <Audio src={staticFile(`sfx-${index+1}.wav`)} volume={0.12}/>
+    <Scene data={scene} index={index} words={words[index] as readonly Word[]}/>
+   </Sequence>;
+  })}
+ </AbsoluteFill>;
+};

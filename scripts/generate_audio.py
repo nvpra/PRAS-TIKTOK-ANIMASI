@@ -1,49 +1,28 @@
-import asyncio, json, math
+import json, math, urllib.request
 from pathlib import Path
-import edge_tts
 from mutagen.mp3 import MP3
-
-root = Path(".")
-public = root / "public"
-public.mkdir(exist_ok=True)
-scenes = json.loads((root / "scripts/narration-scenes.json").read_text(encoding="utf-8"))
-durations, all_words = [], []
-
-async def make_scene(index, text):
-    target = public / f"narration-{index}.mp3"
-    communicate = edge_tts.Communicate(text, "id-ID-ArdiNeural", rate="+0%", boundary="WordBoundary")
-    audio_parts, words = [], []
-    async for chunk in communicate.stream():
-        if chunk["type"] == "audio":
-            audio_parts.append(chunk["data"])
-        elif chunk["type"] == "WordBoundary":
-            start = chunk["offset"] / 10_000_000
-            length = chunk["duration"] / 10_000_000
-            words.append({"text": chunk["text"], "start": round(start, 3), "end": round(start + length, 3)})
-    target.write_bytes(b"".join(audio_parts))
-    seconds = MP3(str(target)).info.length
-
-    if not words:
-        raise RuntimeError(f"Audio {index}: Edge TTS tidak menghasilkan timestamp kata; render dihentikan agar caption tidak memakai perkiraan.")
-
-    # Durasi adegan mengikuti durasi audio; tidak ada jeda perkiraan tambahan.
-    frames = math.ceil(seconds * 30)
-    return frames, words, seconds
-
-async def main():
-    for i, text in enumerate(scenes, start=1):
-        frames, words, seconds = await make_scene(i, text)
-        durations.append(frames)
-        all_words.append(words)
-        print(f"Audio {i}: {seconds:.3f}s, {frames} frame, {len(words)} kata bertiming")
-    (root / "src/narrationDurations.ts").write_text(
-        "export const narrationDurations = " + json.dumps(durations, ensure_ascii=False) + " as const;\n",
-        encoding="utf-8"
-    )
-    (root / "src/narrationWords.ts").write_text(
-        "export const narrationWords = " + json.dumps(all_words, ensure_ascii=False) + " as const;\n",
-        encoding="utf-8"
-    )
-    print(f"Audio dan timing kata selesai. Total: {sum(durations)/30:.3f}s")
-
-asyncio.run(main())
+from faster_whisper import WhisperModel
+root=Path("."); public=root/"public"; public.mkdir(exist_ok=True)
+videos=json.loads((root/"scripts/production.json").read_text(encoding="utf-8"))
+model=WhisperModel("base",device="cpu",compute_type="int8")
+all_durations=[]; all_words=[]
+for vi,v in enumerate(videos,1):
+ ds=[]; ws=[]
+ for si,(url,script) in enumerate(zip(v["urls"],v["lines"]),1):
+  p=public/f"video-{vi}-narration-{si}.mp3"; urllib.request.urlretrieve(url,p)
+  seconds=MP3(str(p)).info.length
+  segments,_=model.transcribe(str(p),language="id",word_timestamps=True,vad_filter=False,beam_size=5,initial_prompt=script,condition_on_previous_text=False)
+  words=[]
+  for seg in segments:
+   for w in (seg.words or []):
+    t=w.word.strip()
+    if t: words.append({"text":t,"start":round(max(0,w.start),3),"end":round(max(w.start+0.02,w.end),3)})
+  if not words: raise RuntimeError(f"Timestamp kata kosong: video {vi}, scene {si}")
+  ds.append(math.ceil(seconds*30)); ws.append(words)
+  print(f"Video {vi} scene {si}: {seconds:.2f}s, {len(words)} kata")
+ all_durations.append(ds); all_words.append(ws)
+(root/"src/narrationDurations.ts").write_text("export const narrationDurations = "+json.dumps(all_durations,ensure_ascii=False)+" as const;\n")
+(root/"src/narrationWords.ts").write_text("export const narrationWords = "+json.dumps(all_words,ensure_ascii=False)+" as const;\n")
+data=[{"id":v["id"],"compositionId":v["compositionId"],"title":v["title"],"scenes":[{"title":s[0],"kicker":s[1],"subtitle":s[2],"color":s[3],"tag":s[4]} for s in v["scenes"]]} for v in videos]
+(root/"src/videoData.ts").write_text("export const videos = "+json.dumps(data,ensure_ascii=False)+" as const;\n")
+print("Timestamp audio dan caption kata demi kata siap.")
