@@ -13,7 +13,7 @@ const scenes = [
 ];
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:string}> = ({words,frame,fps,color})=>{
- const t=frame/fps;
+ const t=frame/fps+0.18; // kompensasi keterlambatan highlight 180 ms
  // Ikuti timestamp awal setiap kata dari audio TTS. Kata tidak dipertahankan
  // saat jeda; pergantian highlight terjadi tepat ketika kata berikutnya dimulai.
  let active=words.findIndex((w,i)=>t>=w.start&&t<(words[i+1]?.start ?? w.end));
