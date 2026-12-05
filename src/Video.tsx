@@ -68,7 +68,10 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
  const fadeIn=interpolate(frame,[0,12],[0,1],{extrapolateRight:"clamp"});
  const fadeOut=interpolate(frame,[durationInFrames-12,durationInFrames],[1,0],{extrapolateLeft:"clamp"});
  const opacity=Math.min(fadeIn,fadeOut);
- const progress=frame/Math.max(1,durationInFrames);\n const cameraZoom=1.08+Math.sin(progress*Math.PI*2)*.075;\n const zoom=1.08+Math.sin(progress*Math.PI*2)*.055;
+ const audioTime=frame/fps;
+ const zoomPulse=narrationWords[index].reduce((peak,w)=>Math.max(peak,Math.max(0,1-Math.abs(audioTime-w.start)/0.42)),0);
+ const cameraZoom=1.025+zoomPulse*.085;
+ const zoom=1.02+zoomPulse*.035;
  const bars=Array.from({length:32},(_,i)=>8+Math.abs(Math.sin(frame*.13+i*.8))*30);
  return <AbsoluteFill style={{background:"#080b16",opacity,fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
   <AbsoluteFill style={{transform:`scale(${zoom})`,background:"radial-gradient(ellipse at 50% 35%,#242b48 0%,#101526 55%,#070912 100%)"}}/>
