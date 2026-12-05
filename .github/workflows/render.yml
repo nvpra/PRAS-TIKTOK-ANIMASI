@@ -26,6 +26,7 @@ jobs:
         run: |
           mkdir -p public
           python scripts/generate_audio.py
+          python scripts/generate_sfx.py
       - name: Save narration audio separately
         uses: actions/upload-artifact@v4
         with:
