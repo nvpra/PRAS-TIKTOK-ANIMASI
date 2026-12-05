@@ -1,27 +1,48 @@
-import json, subprocess
+import asyncio, json
 from pathlib import Path
+import edge_tts
 from mutagen.mp3 import MP3
 
 root = Path(".")
 public = root / "public"
 public.mkdir(exist_ok=True)
 scenes = json.loads((root / "scripts/narration-scenes.json").read_text(encoding="utf-8"))
-durations = []
+durations, all_words = [], []
 
-for i, text in enumerate(scenes, start=1):
-    target = public / f"narration-{i}.mp3"
-    # Kecepatan normal: tidak diperlambat atau dipercepat.
-    subprocess.run([
-        "edge-tts", "--voice", "id-ID-ArdiNeural",
-        "--rate=+0%", "--text", text, "--write-media", str(target)
-    ], check=True)
+async def make_scene(index, text):
+    target = public / f"narration-{index}.mp3"
+    communicate = edge_tts.Communicate(text, "id-ID-ArdiNeural", rate="+0%")
+    audio_parts, words = [], []
+    async for chunk in communicate.stream():
+        if chunk["type"] == "audio":
+            audio_parts.append(chunk["data"])
+        elif chunk["type"] == "WordBoundary":
+            start = chunk["offset"] / 10_000_000
+            length = chunk["duration"] / 10_000_000
+            words.append({
+                "text": chunk["text"],
+                "start": round(start, 3),
+                "end": round(start + length, 3)
+            })
+    target.write_bytes(b"".join(audio_parts))
     seconds = MP3(str(target)).info.length
     frames = round((seconds + 0.45) * 30)
-    durations.append(frames)
-    print(f"Audio {i}: {seconds:.2f} detik | scene: {frames/30:.2f} detik")
+    return frames, words, seconds
 
-(root / "src/narrationDurations.ts").write_text(
-    "export const narrationDurations = " + json.dumps(durations) + " as const;\n",
-    encoding="utf-8"
-)
-print(f"Audio selesai. Total timeline video: {sum(durations)/30:.2f} detik")
+async def main():
+    for i, text in enumerate(scenes, start=1):
+        frames, words, seconds = await make_scene(i, text)
+        durations.append(frames)
+        all_words.append(words)
+        print(f"Audio {i}: {seconds:.2f}s, {len(words)} word-boundaries")
+    (root / "src/narrationDurations.ts").write_text(
+        "export const narrationDurations = " + json.dumps(durations, ensure_ascii=False) + " as const;\n",
+        encoding="utf-8"
+    )
+    (root / "src/narrationWords.ts").write_text(
+        "export const narrationWords = " + json.dumps(all_words, ensure_ascii=False) + " as const;\n",
+        encoding="utf-8"
+    )
+    print(f"Audio dan timing kata selesai. Total: {sum(durations)/30:.2f}s")
+
+asyncio.run(main())
