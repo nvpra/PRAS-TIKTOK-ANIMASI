@@ -3,7 +3,7 @@ import {
   AbsoluteFill, Sequence, spring, interpolate, useCurrentFrame,
   useVideoConfig, Audio, staticFile
 } from "remotion";
-import { narrationDurations } from "./narrationDurations";
+import { narrationDurations } from "./narrationDurations";\nimport { narrationWords } from "./narrationWords";
 
 const scenes = [
   { title:"YOUTUBE", kicker:"DUNIA DIGITAL", subtitle:"PELUANG BESAR DI ERA DIGITAL", color:"#ff1744", icon:"▶", description:"Pernahkah kamu berpikir, bagaimana video bisa membuka peluang besar?", tag:"MULAI DARI SATU VIDEO" },
@@ -13,6 +13,22 @@ const scenes = [
   { title:"JANGAN MENYERAH", kicker:"BANGUN KEPERCAYAAN", subtitle:"BUAT KONTEN BERMANFAAT", color:"#00e676", icon:"🔥", description:"Jangan hanya mengejar penonton. Buatlah konten yang benar-benar berguna.", tag:"UTAMAKAN MANFAAT" },
   { title:"MULAI SEKARANG!", kicker:"PESAN UNTUK KAMU", subtitle:"TERUS BERKARYA", color:"#ff1744", icon:"▶", description:"Video pertamamu mungkin sederhana. Yang penting, berani memulai. Terus berkarya bersama PRAS STUDIO.", tag:"PRAS STUDIO • CREATE MORE" }
 ];
+type Word = {text:string; start:number; end:number};
+const NarrationCaption:React.FC<{words:readonly Word[];frame:number;fps:number;color:string}> = ({words,frame,fps,color}) => {
+  const seconds=frame/fps;
+  let active=words.findIndex((word)=>seconds>=word.start && seconds<=word.end);
+  if(active<0) {
+    for(let i=0;i<words.length;i++){if(words[i].start<=seconds) active=i;}
+  }
+  const visible=active<0?[]:words.slice(Math.max(0,active-7),active+1);
+  return <div style={{minHeight:150,display:"flex",alignItems:"center",justifyContent:"center",flexWrap:"wrap",gap:"9px 13px",fontSize:39,lineHeight:1.3,fontWeight:850,textAlign:"center"}}>
+    {visible.map((word,i)=>{
+      const isActive=Math.max(0,active-7)+i===active;
+      return <span key={i} style={{color:isActive?"#080910":"#f5f6ff",background:isActive?color:"transparent",padding:isActive?"5px 12px":"5px 0",borderRadius:10,textShadow:isActive?"none":"0 2px 12px #0008",transform:isActive?"scale(1.06)":"scale(1)",transition:"none"}}>{word.text}</span>;
+    })}
+  </div>;
+};
+
 type SceneData=(typeof scenes)[number];
 
 const Scene:React.FC<{data:SceneData; index:number}> = ({data,index}) => {
@@ -41,7 +57,7 @@ const Scene:React.FC<{data:SceneData; index:number}> = ({data,index}) => {
     <div style={{position:"absolute",left:76,right:76,top:"52%",zIndex:3,transform:`translateY(${(1-intro)*65}px)`,opacity:intro}}>
       <div style={{fontSize:31,fontWeight:900,color:data.color,letterSpacing:2,lineHeight:1.25}}>{data.subtitle}</div>
       <div style={{marginTop:28,padding:"32px 34px",borderRadius:28,background:"linear-gradient(135deg,#ffffff18,#ffffff08)",border:"1px solid #ffffff26",boxShadow:"0 24px 70px #0007",backdropFilter:"blur(10px)"}}>
-        <div style={{fontSize:34,lineHeight:1.42,fontWeight:600,color:"#f5f6ff"}}>{data.description}</div>
+        <NarrationCaption words={narrationWords[index]} frame={frame} fps={fps} color={data.color}/>
       </div>
       <div style={{marginTop:28,display:"inline-block",padding:"12px 20px",borderRadius:12,background:data.color,color:"#080910",fontSize:19,fontWeight:950,letterSpacing:2}}>{data.tag}</div>
     </div>
