@@ -24,7 +24,7 @@ const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:stri
 const SceneArt:React.FC<{index:number;color:string;frame:number;activeWord:string}> = ({index,color,frame,activeWord})=>{
  const common={stroke:color,strokeWidth:10,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,fill:"none"};
  const word=activeWord.toLowerCase().replace(/[^a-z0-9]/g,"");
- const pulse=1+Math.sin(frame*.12)*.045;
+ const pulse=1+Math.sin(frame*.12)*.045;\n const drift=Math.sin(frame*.035)*18;\n const pop=1+Math.max(0,Math.sin(frame*.22))*.12;
  const coinOn=/uang|penghasilan|pendapatan|gaji|menghasilkan|monetisasi/.test(word);
  const graphOn=/penghasilan|tumbuh|naik|sukses|kesuksesan|peluang/.test(word);
  const phoneOn=/video|karya|kreator|youtube|konten|penonton/.test(word);
@@ -38,10 +38,10 @@ const SceneArt:React.FC<{index:number;color:string;frame:number;activeWord:strin
  {index===4&&<g {...common}><circle cx="245" cy="100" r="43"/><circle cx="455" cy="100" r="43"/><circle cx="350" cy="65" r="48"/><path d="M145 285c0-65 42-100 100-100s100 35 100 100M355 285c0-65 42-100 100-100s100 35 100 100M245 285c0-80 45-125 105-125s105 45 105 125"/></g>}
  {index===5&&<g {...common}><rect x="230" y="60" width="240" height="180" rx="28"/><circle cx="350" cy="150" r="55"/><path d="M350 95l35 55-35 55-35-55z"/><path d="M265 260h170"/></g>}
  </g>
- {coinOn&&<g transform={`translate(${130+Math.sin(frame*.08)*16} ${90+Math.cos(frame*.11)*20}) rotate(${frame*7})`}><circle r="35" fill="#f4c542" stroke="#fff0a6" strokeWidth="5"/><text textAnchor="middle" y="11" fontSize="24" fontWeight="900" fill="#5a3b00">Rp</text></g>}
+ {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${75+(i*79+frame*.55)%560} ${35+((i*47+frame*.9)%285)})`} opacity={.18+Math.abs(Math.sin(frame*.035+i))*.32}><circle r={3+(i%3)*2} fill={color}/><circle r={10+(i%3)*4} fill="none" stroke={color} strokeWidth="1.5"/></g>)}\n {coinOn&&<g transform={`translate(${130+Math.sin(frame*.08)*16} ${90+Math.cos(frame*.11)*20}) rotate(${frame*7}) scale(${pop})`}><circle r="35" fill="#f4c542" stroke="#fff0a6" strokeWidth="5"/><text textAnchor="middle" y="11" fontSize="24" fontWeight="900" fill="#5a3b00">Rp</text></g>}
  {graphOn&&<path d={`M70 290 L170 ${250-Math.sin(frame*.1)*8} L270 210 L370 160 L470 105 L600 35`} fill="none" stroke="#46e69a" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="700" strokeDashoffset={Math.max(0,700-frame*5)}/>}
- {phoneOn&&<g transform={`translate(570 210) rotate(${Math.sin(frame*.8)*3})`}><rect x="-36" y="-65" width="72" height="130" rx="13" fill="#121a2d" stroke="#fff" strokeWidth="5"/><rect x="-27" y="-48" width="54" height="90" rx="5" fill={color}/><circle cy="52" r="4" fill="#fff"/></g>}
- {storeOn&&<g transform="translate(85 80)"><path d="M0 50h110v110H0z" fill="#f4c542" stroke="#fff" strokeWidth="5"/><path d="M-10 50l20-42h90l20 42z" fill={color} stroke="#fff" strokeWidth="5"/><path d="M38 160v-58h35v58" stroke="#fff" strokeWidth="5" fill="none"/></g>}
+ {phoneOn&&<g transform={`translate(570 210) rotate(${Math.sin(frame*.8)*3}) scale(${1+Math.max(0,Math.sin(frame*.16))*.06})`}><rect x="-36" y="-65" width="72" height="130" rx="13" fill="#121a2d" stroke="#fff" strokeWidth="5"/><rect x="-27" y="-48" width="54" height="90" rx="5" fill={color}/><circle cy="52" r="4" fill="#fff"/></g>}
+ {storeOn&&<g transform={`translate(${85+drift*.25} 80) scale(${1+Math.sin(frame*.09)*.035})`}><path d="M0 50h110v110H0z" fill="#f4c542" stroke="#fff" strokeWidth="5"/><path d="M-10 50l20-42h90l20 42z" fill={color} stroke="#fff" strokeWidth="5"/><path d="M38 160v-58h35v58" stroke="#fff" strokeWidth="5" fill="none"/></g>}
  </svg>;
 };
 
@@ -61,22 +61,22 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
    <div style={{fontSize:24,fontWeight:950,letterSpacing:4,color:"#fff"}}>PRAS <span style={{color:data.color}}>STUDIO</span></div>
    <div style={{fontSize:20,fontWeight:800,color:"#ffffffaa"}}>{String(index+1).padStart(2,"0")} / 06</div>
   </div>
-  <div style={{position:"absolute",top:160,left:65,right:65,textAlign:"center",transform:"none",opacity:1,zIndex:2}}>
+  <div style={{position:"absolute",top:160,left:65,right:65,textAlign:"center",transform:`translateY(${interpolate(enter,[0,1],[42,0])}px) scale(${interpolate(enter,[0,1],[.94,1])})`,opacity:fadeIn,zIndex:2}}>
    <div style={{fontSize:19,fontWeight:900,letterSpacing:4,color:data.color,marginBottom:16}}>{data.kicker}</div>
    <div style={{fontSize:data.title.length>16?62:82,fontWeight:950,lineHeight:1.02,letterSpacing:-2,color:"#fff",textShadow:`0 8px 35px ${data.color}55`}}>{data.title}</div>
    <div style={{width:120,height:7,borderRadius:9,background:data.color,margin:"22px auto 0",boxShadow:`0 0 22px ${data.color}`}}/>
   </div>
-  <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:"none",opacity:1,zIndex:1}}>
+  <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:`translate(${Math.sin(frame*.025)*12}px,${Math.cos(frame*.03)*9}px) scale(${1+Math.sin(frame*.04)*.018})`,opacity:1,zIndex:1,filter:`drop-shadow(0 24px 35px ${data.color}30)`}}>
    <SceneArt index={index} color={data.color} frame={frame} activeWord={narrationWords[index].find((w:any)=>frame/fps>=w.start&&frame/fps<w.end)?.text||""}/>
   </div>
-  <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:1}}>
+  <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:1,transform:`translateY(${Math.sin(frame*.045)*3}px)`}}>
    <div style={{fontSize:25,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:20}}>{data.subtitle}</div>
-   <div style={{padding:"24px 28px",minHeight:190,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:26,background:"#10182bdc",border:"1px solid #ffffff30",boxShadow:"0 18px 55px #0008"}}>
+   <div style={{padding:"24px 28px",minHeight:190,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:26,background:"linear-gradient(135deg,#17233beF,#0b1225eF)",border:`1px solid ${data.color}75`,boxShadow:`0 18px 55px #0009,0 0 28px ${data.color}20`,transform:`scale(${1+Math.sin(frame*.07)*.006})`}}>
     <Caption words={narrationWords[index]} frame={frame} fps={fps} color={data.color}/>
    </div>
-   <div style={{display:"inline-block",marginTop:22,padding:"12px 22px",borderRadius:30,background:data.color,color:"#080b16",fontSize:18,fontWeight:950,letterSpacing:2}}>{data.tag}</div>
+   <div style={{display:"inline-block",marginTop:22,padding:"12px 22px",borderRadius:30,background:data.color,color:"#080b16",fontSize:18,fontWeight:950,letterSpacing:2,boxShadow:`0 0 28px ${data.color}55`,transform:`translateY(${Math.sin(frame*.08)*3}px)`}}>{data.tag}</div>
   </div>
-  <div style={{position:"absolute",bottom:120,left:70,right:70,height:46,display:"flex",alignItems:"center",gap:5,zIndex:3}}>
+  <div style={{position:"absolute",bottom:120,left:70,right:70,height:46,display:"flex",alignItems:"center",gap:5,zIndex:3,filter:`drop-shadow(0 0 8px ${data.color}55)`}}>
    {bars.map((h,i)=><div key={i} style={{flex:1,height:h,borderRadius:8,background:data.color,opacity:.3+Math.abs(Math.sin(frame/8+i))*.65}}/>)}
   </div>
 
