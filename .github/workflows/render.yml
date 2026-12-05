@@ -22,13 +22,20 @@ jobs:
           npm install
           python -m pip install --upgrade pip
           pip install edge-tts mutagen
-      - name: Generate slower scene-synced Indonesian narration
+      - name: 1. Create normal-speed narration first
         run: |
           mkdir -p public
           python scripts/generate_audio.py
-      - name: Render MP4
+      - name: Save narration audio separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: pras-tiktok-audio
+          path: public/narration-*.mp3
+          if-no-files-found: error
+          retention-days: 7
+      - name: 2. Render video to match audio timeline
         run: npm run render
-      - name: Upload MP4
+      - name: 3. Upload finished MP4
         uses: actions/upload-artifact@v4
         with:
           name: pras-tiktok-mp4
