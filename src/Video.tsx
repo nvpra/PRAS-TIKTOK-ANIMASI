@@ -17,20 +17,32 @@ const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:stri
  let active=words.findIndex(w=>t>=w.start&&t<w.end);
  if(active<0){for(let i=0;i<words.length;i++)if(words[i].start<=t)active=i;}
  return <div style={{minHeight:154,maxWidth:880,margin:"0 auto",display:"flex",justifyContent:"center",alignContent:"center",alignItems:"center",flexWrap:"wrap",columnGap:12,rowGap:5,fontSize:39,lineHeight:1.22,fontWeight:900,textAlign:"center",letterSpacing:-.7}}>
- {words.map((w,i)=>{const on=i===active;return <span key={i} style={{display:"inline-block",padding:"5px 1px",borderRadius:11,color:on?color:"#fff",background:"transparent",textShadow:on?"0 0 18px #ffffff":"0 3px 14px #000",boxShadow:"none"}}>{w.text}</span>;})}
+ {words.map((w,i)=>{const on=i===active;return <span key={i} style={{display:"inline-block",padding:"5px 1px",borderRadius:11,color:on?"#ffd43b":"#fff",background:"transparent",textShadow:on?"0 0 18px #ffd43b":"0 3px 14px #000",boxShadow:"none"}}>{w.text}</span>;})}
  </div>;
 };
 
-// Ilustrasi vektor dibuat langsung di video agar tajam di layar ponsel.
-const SceneArt:React.FC<{index:number;color:string}> = ({index,color})=>{
+// Ilustrasi vektor animasi: gerak dan elemen berubah mengikuti kata aktif dalam narasi.
+const SceneArt:React.FC<{index:number;color:string;frame:number;activeWord:string}> = ({index,color,frame,activeWord})=>{
  const common={stroke:color,strokeWidth:10,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,fill:"none"};
- return <svg viewBox="0 0 520 300" width="100%" height="100%" style={{overflow:"visible",filter:`drop-shadow(0 12px 28px ${color}55)`}}>
- {index===0&&<g {...common}><rect x="125" y="45" width="270" height="190" rx="28"/><path d="M220 45l22-28h45l22 28"/><circle cx="260" cy="140" r="62"/><circle cx="260" cy="140" r="32"/><path d="M395 90l60-35v150l-60-35"/></g>}
- {index===1&&<g {...common}><circle cx="260" cy="145" r="100"/><path d="M290 80c-65-25-105 55-48 75 60 20 30 90-35 65"/><path d="M260 25v35M260 230v35M140 145h-35M415 145h-35"/></g>}
- {index===2&&<g {...common}><path d="M260 35c-75 0-115 55-100 120 8 34 35 45 43 78h114c8-33 35-44 43-78 15-65-25-120-100-120z"/><path d="M220 250h80M230 275h60M260 5v20M115 65l25 18M405 65l-25 18"/></g>}
- {index===3&&<g {...common}><path d="M100 240h320M135 240v-48h70v48M225 192v-55h70v55M315 137V75h70v62"/><path d="M145 90l80-45 70 15 95-42"/><path d="M355 18h35v35"/></g>}
- {index===4&&<g {...common}><circle cx="165" cy="105" r="42"/><circle cx="355" cy="105" r="42"/><circle cx="260" cy="75" r="48"/><path d="M75 245c0-55 38-85 90-85s90 30 90 85M265 245c0-55 38-85 90-85s90 30 90 85M165 245c0-70 40-110 95-110s95 40 95 110"/></g>}
- {index===5&&<g {...common}><path d="M260 25c-55 75-110 130-110 185a110 110 0 00220 0c0-55-55-110-110-185z"/><path d="M225 205l25 25 55-65"/></g>}
+ const word=activeWord.toLowerCase().replace(/[^a-z0-9]/g,"");
+ const pulse=1+Math.sin(frame*.12)*.045;
+ const coinOn=/uang|penghasilan|pendapatan|gaji|menghasilkan|monetisasi/.test(word);
+ const graphOn=/penghasilan|tumbuh|naik|sukses|kesuksesan|peluang/.test(word);
+ const phoneOn=/video|karya|kreator|youtube|konten|penonton/.test(word);
+ const storeOn=/berbagi|jualan|produk|bisnis|usaha/.test(word);
+ return <svg viewBox="0 0 700 360" width="100%" height="100%" style={{overflow:"visible",filter:`drop-shadow(0 12px 28px ${color}55)`}}>
+ <g transform={`translate(350 180) scale(${pulse}) translate(-350 -180)`}>
+ {index===0&&<g {...common}><rect x="210" y="65" width="280" height="185" rx="22"/><path d="M165 270h370l-35 24H200z"/><rect x="235" y="90" width="230" height="135" rx="8"/><path d="M270 185l48-42 35 25 62-55"/><path d="M395 113h20v20"/></g>}
+ {index===1&&<g {...common}><circle cx="350" cy="175" r={coinOn?112:86}/><path d="M380 95c-70-30-120 65-50 88 68 22 32 105-42 75"/><path d="M350 48v30M350 270v30M220 175h-30M510 175h-30"/><g transform={`translate(520 85) rotate(${frame*5})`}><circle r="37"/><text x="0" y="13" textAnchor="middle" fill={color} stroke="none" fontSize="40" fontWeight="bold">Rp</text></g></g>}
+ {index===2&&<g {...common}><path d="M350 45c-82 0-125 60-108 132 9 38 38 51 47 84h122c9-33 38-46 47-84 17-72-26-132-108-132z"/><path d="M305 270h90M315 295h70M350 15v20M195 75l30 22M505 75l-30 22"/><path d="M285 155l42 42 88-92"/></g>}
+ {index===3&&<g {...common}><path d="M130 285h440M180 285v-62h75v62M285 223v-93h75v93M390 130V65h75v65"/><path d="M165 150l115-75 90 18 135-65"/><path d="M470 28h35v35"/></g>}
+ {index===4&&<g {...common}><circle cx="245" cy="100" r="43"/><circle cx="455" cy="100" r="43"/><circle cx="350" cy="65" r="48"/><path d="M145 285c0-65 42-100 100-100s100 35 100 100M355 285c0-65 42-100 100-100s100 35 100 100M245 285c0-80 45-125 105-125s105 45 105 125"/></g>}
+ {index===5&&<g {...common}><rect x="230" y="60" width="240" height="180" rx="28"/><circle cx="350" cy="150" r="55"/><path d="M350 95l35 55-35 55-35-55z"/><path d="M265 260h170"/></g>}
+ </g>
+ {coinOn&&<g transform={`translate(${130+Math.sin(frame*.08)*16} ${90+Math.cos(frame*.11)*20}) rotate(${frame*7})`}><circle r="35" fill="#f4c542" stroke="#fff0a6" strokeWidth="5"/><text textAnchor="middle" y="11" fontSize="24" fontWeight="900" fill="#5a3b00">Rp</text></g>}
+ {graphOn&&<path d={`M70 290 L170 ${250-Math.sin(frame*.1)*8} L270 210 L370 160 L470 105 L600 35`} fill="none" stroke="#46e69a" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="700" strokeDashoffset={Math.max(0,700-frame*5)}/>}
+ {phoneOn&&<g transform={`translate(570 210) rotate(${Math.sin(frame*.8)*3})`}><rect x="-36" y="-65" width="72" height="130" rx="13" fill="#121a2d" stroke="#fff" strokeWidth="5"/><rect x="-27" y="-48" width="54" height="90" rx="5" fill={color}/><circle cy="52" r="4" fill="#fff"/></g>}
+ {storeOn&&<g transform="translate(85 80)"><path d="M0 50h110v110H0z" fill="#f4c542" stroke="#fff" strokeWidth="5"/><path d="M-10 50l20-42h90l20 42z" fill={color} stroke="#fff" strokeWidth="5"/><path d="M38 160v-58h35v58" stroke="#fff" strokeWidth="5" fill="none"/></g>}
  </svg>;
 };
 
@@ -38,7 +50,7 @@ type SceneData=(typeof scenes)[number];
 const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
  const frame=useCurrentFrame(); const {fps,durationInFrames}=useVideoConfig();
  const enter=spring({frame,fps,config:{damping:18,stiffness:80}});
- const opacity=1;
+ const fadeIn=interpolate(frame,[0,12],[0,1],{extrapolateRight:"clamp"});\n const fadeOut=interpolate(frame,[durationInFrames-12,durationInFrames],[1,0],{extrapolateLeft:"clamp"});\n const opacity=Math.min(fadeIn,fadeOut);
  const zoom=interpolate(frame,[0,durationInFrames],[1.05,1.14],{extrapolateRight:"clamp"});
  const bars=Array.from({length:32},(_,i)=>8+Math.abs(Math.sin(frame*.13+i*.8))*30);
  return <AbsoluteFill style={{background:"#080b16",opacity,fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
@@ -54,7 +66,7 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
    <div style={{width:120,height:7,borderRadius:9,background:data.color,margin:"22px auto 0",boxShadow:`0 0 22px ${data.color}`}}/>
   </div>
   <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:"none",opacity:1,zIndex:1}}>
-   <SceneArt index={index} color={data.color}/>
+   <SceneArt index={index} color={data.color} frame={frame} activeWord={narrationWords[index].find((w:any)=>frame/fps>=w.start&&frame/fps<w.end)?.text||""}/>
   </div>
   <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:1}}>
    <div style={{fontSize:25,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:20}}>{data.subtitle}</div>
