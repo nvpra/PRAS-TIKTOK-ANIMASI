@@ -11,7 +11,7 @@ durations, all_words = [], []
 
 async def make_scene(index, text):
     target = public / f"narration-{index}.mp3"
-    communicate = edge_tts.Communicate(text, "id-ID-ArdiNeural", rate="+0%")
+    communicate = edge_tts.Communicate(text, "id-ID-ArdiNeural", rate="+0%", boundary="WordBoundary")
     audio_parts, words = [], []
     async for chunk in communicate.stream():
         if chunk["type"] == "audio":
