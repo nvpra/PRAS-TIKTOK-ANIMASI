@@ -1,4 +1,4 @@
-import asyncio, json, re, math
+import asyncio, json, math
 from pathlib import Path
 import edge_tts
 from mutagen.mp3 import MP3
@@ -24,15 +24,7 @@ async def make_scene(index, text):
     seconds = MP3(str(target)).info.length
 
     if not words:
-        tokens = re.findall(r"\S+", text)
-        weights = [max(1, len(re.sub(r"[^\w]", "", token))) for token in tokens]
-        total = sum(weights) or 1
-        cursor = 0.0
-        for token, weight in zip(tokens, weights):
-            start = seconds * cursor / total
-            cursor += weight
-            end = seconds * cursor / total
-            words.append({"text": token, "start": round(start, 3), "end": round(end, 3)})
+        raise RuntimeError(f"Audio {index}: Edge TTS tidak menghasilkan timestamp kata; render dihentikan agar caption tidak memakai perkiraan.")
 
     # Durasi adegan mengikuti durasi audio; tidak ada jeda perkiraan tambahan.
     frames = math.ceil(seconds * 30)
