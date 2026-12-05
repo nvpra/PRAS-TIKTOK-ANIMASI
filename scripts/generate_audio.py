@@ -1,4 +1,4 @@
-import asyncio, json
+import asyncio, json, re
 from pathlib import Path
 import edge_tts
 from mutagen.mp3 import MP3
@@ -26,6 +26,19 @@ async def make_scene(index, text):
             })
     target.write_bytes(b"".join(audio_parts))
     seconds = MP3(str(target)).info.length
+
+    # Fallback: tetap tampilkan teks jika layanan TTS tidak mengirim WordBoundary.
+    if not words:
+        tokens = re.findall(r"\S+", text)
+        weights = [max(1, len(re.sub(r"[^\w]", "", token))) for token in tokens]
+        total = sum(weights) or 1
+        cursor = 0.0
+        for token, weight in zip(tokens, weights):
+            start = seconds * cursor / total
+            cursor += weight
+            end = seconds * cursor / total
+            words.append({"text": token, "start": round(start, 3), "end": round(end, 3)})
+
     frames = round((seconds + 0.45) * 30)
     return frames, words, seconds
 
@@ -34,7 +47,7 @@ async def main():
         frames, words, seconds = await make_scene(i, text)
         durations.append(frames)
         all_words.append(words)
-        print(f"Audio {i}: {seconds:.2f}s, {len(words)} word-boundaries")
+        print(f"Audio {i}: {seconds:.2f}s, {len(words)} kata bertiming")
     (root / "src/narrationDurations.ts").write_text(
         "export const narrationDurations = " + json.dumps(durations, ensure_ascii=False) + " as const;\n",
         encoding="utf-8"
