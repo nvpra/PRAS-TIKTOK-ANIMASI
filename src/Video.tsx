@@ -14,8 +14,9 @@ const scenes = [
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:string}> = ({words,frame,fps,color})=>{
  const t=frame/fps;
- let active=words.findIndex(w=>t>=w.start&&t<w.end);
- if(active<0){for(let i=0;i<words.length;i++)if(words[i].start<=t)active=i;}
+ // Ikuti timestamp awal setiap kata dari audio TTS. Kata tidak dipertahankan
+ // saat jeda; pergantian highlight terjadi tepat ketika kata berikutnya dimulai.
+ let active=words.findIndex((w,i)=>t>=w.start&&t<(words[i+1]?.start ?? w.end));
  return <div style={{minHeight:154,maxWidth:880,margin:"0 auto",display:"flex",justifyContent:"center",alignContent:"center",alignItems:"center",flexWrap:"wrap",columnGap:12,rowGap:5,fontSize:39,lineHeight:1.22,fontWeight:900,textAlign:"center",letterSpacing:-.7}}>
  {words.map((w,i)=>{const on=i===active;return <span key={i} style={{display:"inline-block",padding:"5px 1px",borderRadius:11,color:on?"#ffd43b":"#fff",background:"transparent",textShadow:on?"0 0 18px #ffd43b":"0 3px 14px #000",boxShadow:"none"}}>{w.text}</span>;})}
  </div>;
