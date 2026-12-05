@@ -81,22 +81,22 @@ const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index
    <div style={{fontSize:20,fontWeight:800,color:"#ffffffaa"}}>{String(index+1).padStart(2,"0")} / 06</div>
    <div style={{fontSize:25,fontWeight:950,letterSpacing:3,color:"#ffffffc0"}}>OTAKDUIT</div>
   </div>
-  <div style={{position:"absolute",top:175,left:90,right:90,textAlign:"center",transform:`translateY(${interpolate(enter,[0,1],[36,0])}px) scale(${interpolate(enter,[0,1],[.94,1])})`,zIndex:3}}>
+  <div style={{position:"absolute",top:125,left:90,right:90,textAlign:"center",transform:`translateY(${interpolate(enter,[0,1],[36,0])}px) scale(${interpolate(enter,[0,1],[.94,1])})`,zIndex:3}}>
    <div style={{fontSize:24,fontWeight:900,letterSpacing:5,color:data.color,marginBottom:18}}>{data.kicker}</div>
-   <div style={{fontSize:data.title.length>18?72:90,fontWeight:950,lineHeight:1.02,letterSpacing:-2,color:"#fff",textShadow:`0 8px 35px ${data.color}66`}}>{data.title}</div>
+   <div style={{fontSize:data.title.length>18?64:78,fontWeight:950,lineHeight:1.02,letterSpacing:-2,color:"#fff",textShadow:`0 8px 35px ${data.color}66`}}>{data.title}</div>
    <div style={{width:140,height:8,borderRadius:9,background:data.color,margin:"25px auto 0",boxShadow:`0 0 24px ${data.color}`}}/>
   </div>
-  <div style={{position:"absolute",top:500,left:220,width:1520,height:720,transform:`translate(${Math.sin(frame*.025)*12}px,${Math.cos(frame*.03)*8}px) scale(${zoom})`,transformOrigin:"50% 50%",zIndex:1,filter:`drop-shadow(0 24px 35px ${data.color}35)`}}>
+  <div style={{position:"absolute",top:300,left:390,width:1140,height:430,transform:`translate(${Math.sin(frame*.025)*12}px,${Math.cos(frame*.03)*8}px) scale(${zoom})`,transformOrigin:"50% 50%",zIndex:1,filter:`drop-shadow(0 24px 35px ${data.color}35)`}}>
    <Art index={index} color={data.color} frame={frame} word={activeWord}/>
   </div>
-  <div style={{position:"absolute",left:100,right:100,top:1250,zIndex:4,textAlign:"center"}}>
-   <div style={{fontSize:30,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:18}}>{data.subtitle}</div>
-   <div style={{padding:"26px 34px",minHeight:190,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:26,background:"linear-gradient(135deg,#17233bef,#0b1225ef)",border:`1px solid ${data.color}80`,boxShadow:`0 18px 55px #0009,0 0 28px ${data.color}25`}}>
+  <div style={{position:"absolute",left:150,right:150,top:755,zIndex:4,textAlign:"center"}}>
+   <div style={{fontSize:25,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:18}}>{data.subtitle}</div>
+   <div style={{padding:"26px 34px",minHeight:115,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:26,background:"linear-gradient(135deg,#17233bef,#0b1225ef)",border:`1px solid ${data.color}80`,boxShadow:`0 18px 55px #0009,0 0 28px ${data.color}25`}}>
     <Caption words={words} frame={frame} fps={fps}/>
    </div>
-   <div style={{display:"inline-block",marginTop:24,padding:"13px 26px",borderRadius:30,background:data.color,color:"#080b16",fontSize:20,fontWeight:950,letterSpacing:2}}>{data.tag}</div>
+   <div style={{display:"inline-block",marginTop:12,padding:"9px 20px",borderRadius:30,background:data.color,color:"#080b16",fontSize:17,fontWeight:950,letterSpacing:2}}>{data.tag}</div>
   </div>
-  <div style={{position:"absolute",bottom:105,left:90,right:90,height:52,display:"flex",alignItems:"center",gap:6,zIndex:3}}>
+  <div style={{position:"absolute",bottom:28,left:90,right:90,height:38,display:"flex",alignItems:"center",gap:6,zIndex:3}}>
    {bars.map((h,i)=><div key={i} style={{flex:1,height:h,borderRadius:8,background:data.color,opacity:.3+Math.abs(Math.sin(frame/8+i))*.65}}/>)}
   </div>
  </AbsoluteFill>;
