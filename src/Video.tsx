@@ -3,7 +3,7 @@ import {AbsoluteFill,Sequence,Audio,staticFile,interpolate,spring,useCurrentFram
 import {narrationDurations} from "./narrationDurations";
 import {narrationWords} from "./narrationWords";
 import {videos} from "./videoData";
-import {MoneyLeakVisual} from "./PayLaterVisual";
+import {MoneyLeakVisual} from "./MoneyLeakVisual";
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number}>=({words,frame,fps})=>{
  const t=frame/fps; const active=words.find(w=>t>=w.start&&t<w.end);
