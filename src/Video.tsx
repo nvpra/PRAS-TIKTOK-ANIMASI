@@ -22,32 +22,45 @@ const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:stri
 
 // Ilustrasi vektor animasi: gerak dan elemen berubah mengikuti kata aktif dalam narasi.
 const SceneArt:React.FC<{index:number;color:string;frame:number;activeWord:string}> = ({index,color,frame,activeWord})=>{
- const common={stroke:color,strokeWidth:10,strokeLinecap:"round" as const,strokeLinejoin:"round" as const,fill:"none"};
  const word=activeWord.toLowerCase().replace(/[^a-z0-9]/g,"");
- const pulse=1+Math.sin(frame*.12)*.045;
- const drift=Math.sin(frame*.035)*18;
- const pop=1+Math.max(0,Math.sin(frame*.22))*.12;
- const coinOn=/uang|penghasilan|pendapatan|gaji|menghasilkan|monetisasi/.test(word);
- const graphOn=/penghasilan|tumbuh|naik|sukses|kesuksesan|peluang/.test(word);
- const phoneOn=/video|karya|kreator|youtube|konten|penonton/.test(word);
- const storeOn=/berbagi|jualan|produk|bisnis|usaha/.test(word);
- return <svg viewBox="0 0 700 360" width="100%" height="100%" style={{overflow:"visible",filter:`drop-shadow(0 12px 28px ${color}55)`}}>
- <g transform={`translate(350 180) scale(${pulse}) translate(-350 -180)`}>
- {index===0&&<g {...common}><rect x="210" y="65" width="280" height="185" rx="22"/><path d="M165 270h370l-35 24H200z"/><rect x="235" y="90" width="230" height="135" rx="8"/><path d="M270 185l48-42 35 25 62-55"/><path d="M395 113h20v20"/></g>}
- {index===1&&<g {...common}><circle cx="350" cy="175" r={coinOn?112:86}/><path d="M380 95c-70-30-120 65-50 88 68 22 32 105-42 75"/><path d="M350 48v30M350 270v30M220 175h-30M510 175h-30"/><g transform={`translate(520 85) rotate(${frame*5})`}><circle r="37"/><text x="0" y="13" textAnchor="middle" fill={color} stroke="none" fontSize="40" fontWeight="bold">Rp</text></g></g>}
- {index===2&&<g {...common}><path d="M350 45c-82 0-125 60-108 132 9 38 38 51 47 84h122c9-33 38-46 47-84 17-72-26-132-108-132z"/><path d="M305 270h90M315 295h70M350 15v20M195 75l30 22M505 75l-30 22"/><path d="M285 155l42 42 88-92"/></g>}
- {index===3&&<g {...common}><path d="M130 285h440M180 285v-62h75v62M285 223v-93h75v93M390 130V65h75v65"/><path d="M165 150l115-75 90 18 135-65"/><path d="M470 28h35v35"/></g>}
- {index===4&&<g {...common}><circle cx="245" cy="100" r="43"/><circle cx="455" cy="100" r="43"/><circle cx="350" cy="65" r="48"/><path d="M145 285c0-65 42-100 100-100s100 35 100 100M355 285c0-65 42-100 100-100s100 35 100 100M245 285c0-80 45-125 105-125s105 45 105 125"/></g>}
- {index===5&&<g {...common}><rect x="230" y="60" width="240" height="180" rx="28"/><circle cx="350" cy="150" r="55"/><path d="M350 95l35 55-35 55-35-55z"/><path d="M265 260h170"/></g>}
- </g>
- {Array.from({length:9},(_,i)=><g key={i} transform={`translate(${75+(i*79+frame*.55)%560} ${35+((i*47+frame*.9)%285)})`} opacity={.18+Math.abs(Math.sin(frame*.035+i))*.32}><circle r={3+(i%3)*2} fill={color}/><circle r={10+(i%3)*4} fill="none" stroke={color} strokeWidth="1.5"/></g>)}
- {coinOn&&<g transform={`translate(${130+Math.sin(frame*.08)*16} ${90+Math.cos(frame*.11)*20}) rotate(${frame*7}) scale(${pop})`}><circle r="35" fill="#f4c542" stroke="#fff0a6" strokeWidth="5"/><text textAnchor="middle" y="11" fontSize="24" fontWeight="900" fill="#5a3b00">Rp</text></g>}
- {graphOn&&<path d={`M70 290 L170 ${250-Math.sin(frame*.1)*8} L270 210 L370 160 L470 105 L600 35`} fill="none" stroke="#46e69a" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="700" strokeDashoffset={Math.max(0,700-frame*5)}/>}
- {phoneOn&&<g transform={`translate(570 210) rotate(${Math.sin(frame*.8)*3}) scale(${1+Math.max(0,Math.sin(frame*.16))*.06})`}><rect x="-36" y="-65" width="72" height="130" rx="13" fill="#121a2d" stroke="#fff" strokeWidth="5"/><rect x="-27" y="-48" width="54" height="90" rx="5" fill={color}/><circle cy="52" r="4" fill="#fff"/></g>}
- {storeOn&&<g transform={`translate(${85+drift*.25} 80) scale(${1+Math.sin(frame*.09)*.035})`}><path d="M0 50h110v110H0z" fill="#f4c542" stroke="#fff" strokeWidth="5"/><path d="M-10 50l20-42h90l20 42z" fill={color} stroke="#fff" strokeWidth="5"/><path d="M38 160v-58h35v58" stroke="#fff" strokeWidth="5" fill="none"/></g>}
+ const bob=Math.sin(frame*.07)*9;
+ const phone=(x:number,y:number,s=1)=><g transform={"translate("+x+" "+y+") scale("+s+")"}><rect x="-48" y="-88" width="96" height="176" rx="17" fill="#111a2c" stroke="#f7f9ff" strokeWidth="7"/><rect x="-37" y="-67" width="74" height="130" rx="8" fill={color}/><circle cy="74" r="5" fill="#fff"/><path d="M-20 -42h40M-20 -22h28" stroke="#fff" strokeWidth="6" strokeLinecap="round"/></g>;
+ const coin=(x:number,y:number,r=28)=><g transform={"translate("+x+" "+y+") rotate("+frame*3+")"}><circle r={r} fill="#f4c542" stroke="#fff0a6" strokeWidth="5"/><text y="9" textAnchor="middle" fontSize={r*.7} fontWeight="900" fill="#654500">Rp</text></g>;
+ return <svg viewBox="0 0 700 360" width="100%" height="100%" style={{overflow:"visible"}}>
+ <ellipse cx="350" cy="320" rx="250" ry="20" fill={color} opacity=".12"/>
+ {index===0&&<g>
+  <g transform={"translate(0 "+bob+")"}>{phone(350,170,1.35)}<path d="M270 95q-48-45-78 5M430 95q48-45 78 5" fill="none" stroke={color} strokeWidth="8" strokeLinecap="round"/><rect x="440" y="70" width="118" height="54" rx="18" fill="#17233b" stroke={color} strokeWidth="4"/><circle cx="462" cy="97" r="8" fill="#46e69a"/><path d="M480 90h55M480 104h40" stroke="#fff" strokeWidth="5" strokeLinecap="round"/></g>
+  {/uang|penghasilan|menghasilkan|sumber/.test(word)&&<g>{coin(175,225,35)}{coin(530,210,30)}<path d="M220 250q55 50 105 8M485 250q-50 48-85 10" fill="none" stroke="#f4c542" strokeWidth="7" strokeDasharray="10 10"/></g>}
+  {/rumah/.test(word)&&<g transform="translate(80 95)"><path d="M0 70l65-55 65 55v105H0z" fill="#17233b" stroke="#fff" strokeWidth="7"/><path d="M48 175v-60h35v60" fill="none" stroke={color} strokeWidth="7"/></g>}
+  {/scroll|media|sosial/.test(word)&&<g><rect x="80" y="80" width="115" height="145" rx="14" fill="#17233b" stroke="#fff" strokeWidth="5"/><circle cx="137" cy="120" r="22" fill={color}/><path d="M100 165h75M100 185h55" stroke="#fff" strokeWidth="6" strokeLinecap="round"/></g>}
+ </g>}
+ {index===1&&<g>
+  <g transform={"translate(0 "+bob+")"}><circle cx="230" cy="92" r="37" fill="#d99a70"/><path d="M190 88q7-58 80-37l14 35" fill="#202b42"/><path d="M170 270q0-125 60-125t70 125" fill="#27a5d8"/><path d="M285 190l72-58 50 40" fill="none" stroke="#d99a70" strokeWidth="19" strokeLinecap="round"/><rect x="355" y="145" width="105" height="105" rx="9" fill="#d99a45" stroke="#fff" strokeWidth="6"/><path d="M355 180h105M405 145v105" stroke="#fff" strokeWidth="5"/><rect x="475" y="95" width="130" height="90" rx="14" fill="#17233b" stroke={color} strokeWidth="6"/><circle cx="520" cy="125" r="13" fill={color}/><path d="M495 155h90" stroke="#fff" strokeWidth="6" strokeLinecap="round"/></g>
+  {/foto|produk|reseller/.test(word)&&<g transform="translate(490 235)"><circle r="43" fill="#17233b" stroke="#fff" strokeWidth="7"/><circle r="23" fill={color}/><circle cx="30" cy="-30" r="10" fill="#f4c542"/></g>}
+  {/upload|marketplace|online/.test(word)&&<g><path d="M570 65V20m-20 20 20-20 20 20" fill="none" stroke="#46e69a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"/><rect x="525" y="80" width="90" height="48" rx="12" fill="#46e69a"/><text x="570" y="111" textAnchor="middle" fontSize="22" fontWeight="900" fill="#09251b">UPLOAD</text></g>}
+ </g>}
+ {index===2&&<g>
+  <g transform={"translate(0 "+bob+")"}><rect x="95" y="145" width="205" height="130" rx="12" fill="#bd8747" stroke="#fff" strokeWidth="7"/><path d="M95 180h205M195 145v130" stroke="#f7e2bd" strokeWidth="7"/><path d="M165 145l30-35 30 35" fill="none" stroke="#f7e2bd" strokeWidth="7"/><path d="M335 235h210v-80H335z" fill="#17233b" stroke={color} strokeWidth="7"/><path d="M545 185h55l30 50h-85z" fill="#17233b" stroke={color} strokeWidth="7"/><circle cx="390" cy="245" r="23" fill="#101827" stroke="#fff" strokeWidth="7"/><circle cx="560" cy="245" r="23" fill="#101827" stroke="#fff" strokeWidth="7"/><path d="M365 180h110" stroke="#fff" strokeWidth="7" strokeLinecap="round"/></g>
+  {/supplier|kirim|mengirim|paket/.test(word)&&<g><path d="M300 120h70m-20-20 20 20-20 20" fill="none" stroke="#46e69a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"/><path d="M75 95q70-45 140 0" fill="none" stroke={color} strokeWidth="6" strokeDasharray="10 10"/></g>}
+  {/untung|selisih|harga|uang|dapat/.test(word)&&<g>{coin(500,95,35)}<text x="500" y="45" textAnchor="middle" fontSize="25" fontWeight="900" fill="#f4c542">UNTUNG</text></g>}
+ </g>}
+ {index===3&&<g>
+  <g transform={"translate(0 "+bob+")"}><circle cx="235" cy="90" r="38" fill="#d99a70"/><path d="M195 88q10-60 80-40l10 36" fill="#202b42"/><path d="M165 275q0-130 70-130t75 130" fill="#9b4cce"/><rect x="390" y="85" width="155" height="180" rx="18" fill="#121b2d" stroke="#fff" strokeWidth="7"/><rect x="405" y="105" width="125" height="115" rx="8" fill={color}/><path d="M452 140l45 25-45 25z" fill="#fff"/><circle cx="468" cy="244" r="8" fill="#fff"/><circle cx="350" cy="115" r="62" fill="none" stroke="#f7f9ff" strokeWidth="11"/><circle cx="350" cy="115" r="43" fill="none" stroke={color} strokeWidth="8"/><path d="M350 177v75" stroke="#f7f9ff" strokeWidth="10" strokeLinecap="round"/></g>
+  {/tiktok|youtube|video|pendek/.test(word)&&<g><rect x="80" y="70" width="100" height="60" rx="14" fill="#ff3158"/><path d="M120 82l28 18-28 18z" fill="#fff"/><rect x="545" y="70" width="100" height="60" rx="14" fill="#e62117"/><path d="M585 82l28 18-28 18z" fill="#fff"/></g>}
+  {/iklan|endorsement|uang|ramai|penonton/.test(word)&&<g>{coin(170,235,32)}{coin(565,245,28)}<path d="M125 190l30-30 30 30" fill="none" stroke="#f4c542" strokeWidth="8"/></g>}
+ </g>}
+ {index===4&&<g>
+  <g transform={"translate(0 "+bob+")"}><path d="M110 275h480" stroke="#fff" strokeWidth="8" strokeLinecap="round"/><path d="M155 275v-48h90v48M285 227v-48h90v48M415 179v-48h90v48" fill="#17233b" stroke={color} strokeWidth="7"/><circle cx="205" cy="180" r="24" fill="#d99a70"/><path d="M185 207h40l20 40h-80z" fill="#27a5d8"/><circle cx="335" cy="132" r="24" fill="#d99a70"/><path d="M315 159h40l20 42h-80z" fill="#27a5d8"/><circle cx="465" cy="84" r="24" fill="#d99a70"/><path d="M445 111h40l20 42h-80z" fill="#27a5d8"/><path d="M525 90l35-35 35 35" fill="none" stroke="#46e69a" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round"/></g>
+  {/instan|cepat|kaya/.test(word)&&<g><circle cx="350" cy="85" r="48" fill="#f4c542"/><path d="M350 55v35l24 15" stroke="#5a3b00" strokeWidth="8" strokeLinecap="round" fill="none"/><path d="M290 145l120-120" stroke="#ff5364" strokeWidth="12" strokeLinecap="round"/></g>}
+  {/konsistensi|sabar|setiap|butuh|proses/.test(word)&&<g><rect x="555" y="190" width="80" height="90" rx="10" fill="#17233b" stroke="#fff" strokeWidth="5"/><path d="M575 220l12 12 28-30M575 255h38" fill="none" stroke="#46e69a" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round"/></g>}
+ </g>}
+ {index===5&&<g>
+  <g transform={"translate(0 "+bob+")"}><circle cx="245" cy="85" r="36" fill="#d99a70"/><path d="M205 85q8-55 75-37l10 36" fill="#202b42"/><path d="M180 275q0-130 65-130t70 130" fill="#218eac"/><rect x="365" y="150" width="180" height="125" rx="12" fill="#17233b" stroke="#fff" strokeWidth="7"/><path d="M390 190h130M390 220h90" stroke={color} strokeWidth="8" strokeLinecap="round"/><path d="M340 275h245" stroke="#fff" strokeWidth="9" strokeLinecap="round"/>{phone(470,95,.65)}</g>
+  {/mulai|sekarang|pilih|kerjakan|hari/.test(word)&&<g><path d="M95 180h115m-35-35 35 35-35 35" fill="none" stroke="#46e69a" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round"/><circle cx="120" cy="180" r="50" fill="none" stroke={color} strokeWidth="6" strokeDasharray="12 9"/></g>}
+  {/penghasilan|uang|awal|hasil/.test(word)&&<g>{coin(560,85,36)}{coin(615,155,25)}<path d="M535 225l40-45 38 10 45-65" fill="none" stroke="#46e69a" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round"/></g>}
+ </g>}
  </svg>;
 };
-
 type SceneData=(typeof scenes)[number];
 const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
  const frame=useCurrentFrame(); const {fps,durationInFrames}=useVideoConfig();
