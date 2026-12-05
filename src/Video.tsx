@@ -100,6 +100,7 @@ const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index
    {bars.map((h,i)=><div key={i} style={{flex:1,height:h,borderRadius:8,background:data.color,opacity:.3+Math.abs(Math.sin(frame/8+i))*.65}}/>)}
   </div>
  </AbsoluteFill>;
+};
 export const Video:React.FC=()=> <AbsoluteFill style={{background:"#080b16"}}>
  {scenes.map((scene,index)=>{const from=narrationDurations.slice(0,index).reduce((a,b)=>a+b,0);const duration=narrationDurations[index];return <Sequence key={index} from={from} durationInFrames={duration}><Audio src={staticFile(`narration-${index+1}.mp3`)} volume={1}/><Audio src={staticFile(`sfx-${index+1}.wav`)} volume={0.16}/><Scene data={scene} index={index}/></Sequence>;})}
 </AbsoluteFill>;
