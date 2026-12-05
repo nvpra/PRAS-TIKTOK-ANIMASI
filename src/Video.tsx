@@ -24,11 +24,11 @@ const Scene:React.FC<{data:SceneData; index:number}> = ({data,index}) => {
   const pulse=0.5+Math.sin(frame/9)*0.12;
   const exitOpacity=interpolate(frame,[durationInFrames-12,durationInFrames],[1,0],{extrapolateLeft:"clamp",extrapolateRight:"clamp"});
   const bars=Array.from({length:28},(_,i)=>8+Math.abs(Math.sin(frame*0.12+i*0.8))*38);
-  return <AbsoluteFill style={{background:"#070912",overflow:"hidden",opacity:exitOpacity}}>
+  return <AbsoluteFill style={{background:"#070912",overflow:"hidden",opacity:exitOpacity,fontFamily:"Arial, Helvetica, sans-serif"}}>
     <AbsoluteFill style={{transform:`scale(${zoom})`,background:"radial-gradient(ellipse at 50% 38%, #252746 0%, #101322 45%, #070912 100%)"}}/>
     <div style={{position:"absolute",width:850,height:850,borderRadius:"50%",left:"50%",top:"38%",transform:"translate(-50%,-50%)",background:data.color,filter:"blur(180px)",opacity:pulse*0.42}}/>
     <div style={{position:"absolute",inset:0,opacity:0.12,backgroundImage:"linear-gradient(rgba(255,255,255,.16) 1px, transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px, transparent 1px)",backgroundSize:"76px 76px"}}/>
-    {Array.from({length:9},(_,i)=><div key={i} style={{position:"absolute",width:18+(i%3)*13,height:18+(i%3)*13,borderRadius:i%2?"50%":"5px",border:`2px solid ${data.color}`,opacity:0.22+(i%3)*0.08,left:`${8+(i*13)%84}%`,top:`${12+(i*19)%75}%`,transform:`translateY(${Math.sin(frame/16+i)*28}px) rotate(${frame*0.7+i*27}deg)`}}/> )}
+    <div style={{position:"absolute",left:"50%",top:"43%",transform:`translate(-50%,-50%) rotate(${Math.sin(frame/24)*8}deg) scale(${0.92+Math.sin(frame/15)*0.06})`,fontSize:330,fontWeight:900,color:data.color,opacity:0.13,textShadow:`0 0 65px ${data.color}`,zIndex:1}}>{data.icon}</div>\n    {Array.from({length:9},(_,i)=><div key={i} style={{position:"absolute",width:18+(i%3)*13,height:18+(i%3)*13,borderRadius:i%2?"50%":"5px",border:`2px solid ${data.color}`,opacity:0.22+(i%3)*0.08,left:`${8+(i*13)%84}%`,top:`${12+(i*19)%75}%`,transform:`translateY(${Math.sin(frame/16+i)*28}px) rotate(${frame*0.7+i*27}deg)`}}/> )}
     <div style={{position:"absolute",top:82,left:72,right:72,display:"flex",justifyContent:"space-between",alignItems:"center",zIndex:3}}>
       <div style={{fontSize:23,fontWeight:900,letterSpacing:5,color:"#fff"}}>PRAS <span style={{color:data.color}}>STUDIO</span></div>
       <div style={{fontSize:20,fontWeight:800,color:"#ffffffaa",letterSpacing:3}}>{String(index+1).padStart(2,"0")} / 06</div>
