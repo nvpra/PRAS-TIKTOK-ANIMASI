@@ -3,6 +3,7 @@ import {AbsoluteFill, Sequence, Audio, staticFile, interpolate, spring, useCurre
 import {narrationDurations} from "./narrationDurations";
 import {narrationWords} from "./narrationWords";
 import {videos} from "./videoData";
+import {PayLaterVisual} from "./PayLaterVisual";
 
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number}> = ({words,frame,fps})=>{
@@ -79,7 +80,7 @@ const Scene:React.FC<{data:any;index:number;words:readonly Word[]}> = ({data,ind
    <div style={{width:150,height:9,borderRadius:9,background:data.color,margin:"28px auto 0",boxShadow:`0 0 24px ${data.color}`}}/>
   </div>
   <div style={{position:"absolute",top:630,left:80,right:80,height:570,transform:`translate(${Math.sin(frame*.025)*10}px,${Math.cos(frame*.03)*8}px) scale(${zoom})`,zIndex:1,filter:`drop-shadow(0 24px 35px ${data.color}35)`}}>
-   <Illustration index={index} color={data.color} frame={frame}/>
+   <PayLaterVisual index={index} color={data.color} frame={frame}/>
   </div>
   <div style={{position:"absolute",top:1270,left:75,right:75,zIndex:4,textAlign:"center"}}>
    <div style={{fontSize:27,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:22}}>{data.subtitle}</div>
