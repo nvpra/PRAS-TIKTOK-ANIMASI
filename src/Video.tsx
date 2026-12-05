@@ -96,7 +96,7 @@ const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index
    <div style={{display:"inline-block",marginTop:20,padding:"12px 24px",borderRadius:30,background:data.color,color:"#080b16",fontSize:20,fontWeight:950,letterSpacing:2}}>{data.tag}</div>
   </div>
   <div style={{position:"absolute",bottom:48,left:70,right:70,height:38,display:"flex",alignItems:"center",gap:6,zIndex:3}}>
-   {Array.from({length:44},(_,i)=>10+Math.abs(Math.sin(frame*.13+i*.72))*42).map((h,i)=><div key={i} style={{flex:1,height:h,borderRadius:8,background:data.color,opacity:.3+Math.abs(Math.sin(frame/8+i))*.65}}/>}
+   {Array.from({length:44},(_,i)=>10+Math.abs(Math.sin(frame*.13+i*.72))*42).map((h,i)=><div key={i} style={{flex:1,height:h,borderRadius:8,background:data.color,opacity:.3+Math.abs(Math.sin(frame/8+i))*.65}}/>)}
   </div>
  </AbsoluteFill>;
 };
