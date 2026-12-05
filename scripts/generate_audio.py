@@ -1,4 +1,4 @@
-import json, math
+import json, math, subprocess
 from pathlib import Path
 from gtts import gTTS
 from mutagen.mp3 import MP3
@@ -12,6 +12,9 @@ for vi,v in enumerate(videos,1):
  for si,text in enumerate(v["lines"],1):
   p=public/f"video-{vi}-narration-{si}.mp3"
   gTTS(text=text,lang="id",slow=False).save(str(p))
+  temp=p.with_suffix(".fast.mp3")
+  subprocess.run(["ffmpeg","-y","-i",str(p),"-filter:a","atempo=1.2","-vn",str(temp)],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
+  temp.replace(p)
   seconds=MP3(str(p)).info.length
   segments,_=model.transcribe(str(p),language="id",word_timestamps=True,vad_filter=False,beam_size=5,initial_prompt=text,condition_on_previous_text=False)
   words=[]
