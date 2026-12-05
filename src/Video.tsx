@@ -50,7 +50,9 @@ type SceneData=(typeof scenes)[number];
 const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
  const frame=useCurrentFrame(); const {fps,durationInFrames}=useVideoConfig();
  const enter=spring({frame,fps,config:{damping:18,stiffness:80}});
- const fadeIn=interpolate(frame,[0,12],[0,1],{extrapolateRight:"clamp"});\n const fadeOut=interpolate(frame,[durationInFrames-12,durationInFrames],[1,0],{extrapolateLeft:"clamp"});\n const opacity=Math.min(fadeIn,fadeOut);
+ const fadeIn=interpolate(frame,[0,12],[0,1],{extrapolateRight:"clamp"});
+ const fadeOut=interpolate(frame,[durationInFrames-12,durationInFrames],[1,0],{extrapolateLeft:"clamp"});
+ const opacity=Math.min(fadeIn,fadeOut);
  const zoom=interpolate(frame,[0,durationInFrames],[1.05,1.14],{extrapolateRight:"clamp"});
  const bars=Array.from({length:32},(_,i)=>8+Math.abs(Math.sin(frame*.13+i*.8))*30);
  return <AbsoluteFill style={{background:"#080b16",opacity,fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
