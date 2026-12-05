@@ -16,10 +16,8 @@ const Caption:React.FC<{words:readonly Word[];frame:number;fps:number;color:stri
  const t=frame/fps;
  let active=words.findIndex(w=>t>=w.start&&t<w.end);
  if(active<0){for(let i=0;i<words.length;i++)if(words[i].start<=t)active=i;}
- const start=Math.max(0,active-2);
- const visible=active<0?[]:words.slice(start,Math.min(words.length,active+3));
  return <div style={{minHeight:154,maxWidth:880,margin:"0 auto",display:"flex",justifyContent:"center",alignContent:"center",alignItems:"center",flexWrap:"wrap",columnGap:12,rowGap:5,fontSize:39,lineHeight:1.22,fontWeight:900,textAlign:"center",letterSpacing:-.7}}>
- {visible.map((w,i)=>{const on=start+i===active;return <span key={start+i} style={{display:"inline-block",padding:on?"7px 13px":"5px 1px",borderRadius:11,color:on?"#080a12":"#fff",background:on?color:"transparent",textShadow:on?"none":"0 3px 14px #000",boxShadow:on?"0 7px 24px #0005":"none"}}>{w.text}</span>;})}
+ {words.map((w,i)=>{const on=i===active;return <span key={i} style={{display:"inline-block",padding:"5px 1px",borderRadius:11,color:on?color:"#fff",background:"transparent",textShadow:on?"0 0 18px #ffffff":"0 3px 14px #000",boxShadow:"none"}}>{w.text}</span>;})}
  </div>;
 };
 
@@ -50,15 +48,15 @@ const Scene:React.FC<{data:SceneData;index:number}> = ({data,index})=>{
    <div style={{fontSize:24,fontWeight:950,letterSpacing:4,color:"#fff"}}>PRAS <span style={{color:data.color}}>STUDIO</span></div>
    <div style={{fontSize:20,fontWeight:800,color:"#ffffffaa"}}>{String(index+1).padStart(2,"0")} / 06</div>
   </div>
-  <div style={{position:"absolute",top:160,left:65,right:65,textAlign:"center",transform:`translateY(${(1-enter)*35}px)`,opacity:enter,zIndex:2}}>
+  <div style={{position:"absolute",top:160,left:65,right:65,textAlign:"center",transform:"none",opacity:1,zIndex:2}}>
    <div style={{fontSize:19,fontWeight:900,letterSpacing:4,color:data.color,marginBottom:16}}>{data.kicker}</div>
    <div style={{fontSize:data.title.length>16?62:82,fontWeight:950,lineHeight:1.02,letterSpacing:-2,color:"#fff",textShadow:`0 8px 35px ${data.color}55`}}>{data.title}</div>
    <div style={{width:120,height:7,borderRadius:9,background:data.color,margin:"22px auto 0",boxShadow:`0 0 22px ${data.color}`}}/>
   </div>
-  <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:`translateY(${(1-enter)*55}px) scale(${.94+enter*.06})`,opacity:enter,zIndex:1}}>
+  <div style={{position:"absolute",top:500,left:190,width:700,height:390,transform:"none",opacity:1,zIndex:1}}>
    <SceneArt index={index} color={data.color}/>
   </div>
-  <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:enter}}>
+  <div style={{position:"absolute",left:72,right:72,top:930,zIndex:3,textAlign:"center",opacity:1}}>
    <div style={{fontSize:25,fontWeight:900,letterSpacing:2,color:data.color,marginBottom:20}}>{data.subtitle}</div>
    <div style={{padding:"24px 28px",minHeight:190,display:"flex",alignItems:"center",justifyContent:"center",borderRadius:26,background:"#10182bdc",border:"1px solid #ffffff30",boxShadow:"0 18px 55px #0008"}}>
     <Caption words={narrationWords[index]} frame={frame} fps={fps} color={data.color}/>
