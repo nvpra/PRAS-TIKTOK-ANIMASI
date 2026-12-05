@@ -103,4 +103,3 @@ const Scene:React.FC<{data:(typeof scenes)[number];index:number}> = ({data,index
 export const Video:React.FC=()=> <AbsoluteFill style={{background:"#080b16"}}>
  {scenes.map((scene,index)=>{const from=narrationDurations.slice(0,index).reduce((a,b)=>a+b,0);const duration=narrationDurations[index];return <Sequence key={index} from={from} durationInFrames={duration}><Audio src={staticFile(`narration-${index+1}.mp3`)} volume={1}/><Audio src={staticFile(`sfx-${index+1}.wav`)} volume={0.16}/><Scene data={scene} index={index}/></Sequence>;})}
 </AbsoluteFill>;
-};
