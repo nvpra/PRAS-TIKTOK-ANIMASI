@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Sequence, spring, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Sequence, spring, interpolate, useCurrentFrame, useVideoConfig, Audio, staticFile } from "remotion";
 const scenes = [
 {title:"YOUTUBE",subtitle:"PELUANG BESAR DI ERA DIGITAL",color:"#ff1744",icon:"▶",description:"Pernahkah kamu berpikir, bagaimana video bisa membuka peluang besar?"},
 {title:"UANG DARI VIDEO?",subtitle:"BUKAN SEKADAR HIBURAN",color:"#00d9ff",icon:"◆",description:"Banyak kreator membangun penghasilan dari karya yang mereka bagikan."},
@@ -26,4 +26,7 @@ return <AbsoluteFill style={{background:"radial-gradient(circle at 50% 42%, #202
 <div style={{position:"absolute",bottom:48,color:"#ffffff88",fontSize:22,letterSpacing:6,fontWeight:700}}>PRAS STUDIO</div>
 </AbsoluteFill>;
 };
-export const Video:React.FC=()=><AbsoluteFill style={{background:"#080910"}}>{scenes.map((scene,index)=><Sequence key={index} from={index*180} durationInFrames={180}><Scene data={scene}/></Sequence>)}</AbsoluteFill>;
+export const Video:React.FC=()=><AbsoluteFill style={{background:"#080910"}}>
+<Audio src={staticFile("narration.mp3")} volume={1}/>
+{scenes.map((scene,index)=><Sequence key={index} from={index*180} durationInFrames={180}><Scene data={scene}/></Sequence>)}
+</AbsoluteFill>;
