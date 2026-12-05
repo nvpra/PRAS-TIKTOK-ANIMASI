@@ -23,8 +23,8 @@ for vi,v in enumerate(videos,1):
   ds.append(math.ceil(seconds*30)); ws.append(words)
   print(f"Scene {si}: {seconds:.2f}s, {len(words)} kata")
  all_durations.append(ds); all_words.append(ws)
-(root/"src/narrationDurations.ts").write_text("export const narrationDurations = "+json.dumps(all_durations,ensure_ascii=False)+" as const;\\n")
-(root/"src/narrationWords.ts").write_text("export const narrationWords = "+json.dumps(all_words,ensure_ascii=False)+" as const;\\n")
+(root/"src/narrationDurations.ts").write_text("export const narrationDurations = "+json.dumps(all_durations,ensure_ascii=False)+" as const;\n")
+(root/"src/narrationWords.ts").write_text("export const narrationWords = "+json.dumps(all_words,ensure_ascii=False)+" as const;\n")
 data=[{"id":v["id"],"compositionId":v["compositionId"],"title":v["title"],"scenes":[{"title":s[0],"kicker":s[1],"subtitle":s[2],"color":s[3],"tag":s[4]} for s in v["scenes"]]} for v in videos]
-(root/"src/videoData.ts").write_text("export const videos = "+json.dumps(data,ensure_ascii=False)+" as const;\\n")
+(root/"src/videoData.ts").write_text("export const videos = "+json.dumps(data,ensure_ascii=False)+" as const;\n")
 print("Audio narasi dan caption kata demi kata selesai.")
