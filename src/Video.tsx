@@ -7,8 +7,9 @@ import {MoneyLeakVisual} from "./MoneyLeakVisual";
 type Word={text:string;start:number;end:number};
 const Caption:React.FC<{words:readonly Word[];frame:number;fps:number}>=({words,frame,fps})=>{
  const t=frame/fps; const active=words.find(w=>t>=w.start&&t<w.end);
+ const pop=active?spring({frame:frame-Math.round(active.start*fps),fps,config:{damping:10,stiffness:220,mass:.55}}):0;
  return <div style={{height:104,display:"flex",justifyContent:"center",alignItems:"center",fontSize:76,lineHeight:1,fontWeight:950,textAlign:"center",letterSpacing:-1,color:"#ffd43b",textShadow:"0 0 26px #ffd43b88"}}>
- {active&&<span key={active.start} style={{display:"inline-block",padding:"8px 20px"}}>{active.text}</span>}
+ {active&&<span key={active.start} style={{display:"inline-block",padding:"8px 20px",transform:`scale(${.82+pop*.18}) translateY(${(1-pop)*12}px)`,opacity:pop}}>{active.text}</span>}
  </div>;
 };
 const Scene:React.FC<{data:any;index:number;total:number;words:readonly Word[]}>=({data,index,total,words})=>{
@@ -17,9 +18,11 @@ const Scene:React.FC<{data:any;index:number;total:number;words:readonly Word[]}>
  const opacity=Math.min(interpolate(frame,[0,18],[0,1],{extrapolateRight:"clamp"}),interpolate(frame,[durationInFrames-18,durationInFrames],[1,0],{extrapolateLeft:"clamp"}));
  const time=frame/fps;
  const beat=words.reduce((peak,w)=>Math.max(peak,Math.max(0,1-Math.abs(time-w.start)/.34)),0);
- const zoom=1.015+beat*.055;
+ const zoom=1.015+beat*.055+Math.sin(time*.55)*.008;
+ const panX=Math.sin(time*.42)*18+beat*7;
+ const panY=Math.cos(time*.31)*10-beat*5;
  return <AbsoluteFill style={{background:"#070a13",opacity,fontFamily:"Arial,Helvetica,sans-serif",overflow:"hidden"}}>
-  <AbsoluteFill style={{background:"radial-gradient(ellipse at 60% 42%,#25304b 0%,#11182a 52%,#070912 100%)",transform:`scale(${zoom})`}}/>
+  <AbsoluteFill style={{background:"radial-gradient(ellipse at 60% 42%,#25304b 0%,#11182a 52%,#070912 100%)",transform:`translate(${panX}px,${panY}px) scale(${zoom})`}}/>
   <div style={{position:"absolute",inset:0,opacity:.08,backgroundImage:"linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px)",backgroundSize:"64px 64px"}}/>
   <div style={{position:"absolute",top:42,left:76,right:76,display:"flex",justifyContent:"space-between",alignItems:"center",zIndex:5}}>
    <div style={{fontSize:24,fontWeight:900,color:"#ffffff88",letterSpacing:3}}>OTAK DUIT  /  KEUANGAN CERDAS</div>
@@ -32,7 +35,7 @@ const Scene:React.FC<{data:any;index:number;total:number;words:readonly Word[]}>
    <div style={{fontSize:28,color:"#d6def0",fontWeight:700,marginTop:30,maxWidth:700,lineHeight:1.35}}>{data.subtitle}</div>
    <div style={{display:"inline-block",marginTop:34,padding:"13px 26px",borderRadius:28,background:data.color,color:"#080b16",fontSize:21,fontWeight:950,letterSpacing:2}}>{data.tag}</div>
   </div>
-  <div style={{position:"absolute",right:65,top:145,width:940,height:590,zIndex:2,transform:`translateY(${Math.sin(frame*.025)*8}px) scale(${zoom})`,filter:`drop-shadow(0 24px 35px ${data.color}35)`}}>
+  <div style={{position:"absolute",right:65,top:145,width:940,height:590,zIndex:2,transform:`translate(${Math.sin(frame*.025)*8+panX*.35}px,${panY*.35}px) scale(${zoom})`,filter:`drop-shadow(0 24px 35px ${data.color}35)`}}>
    <MoneyLeakVisual index={index} color={data.color} frame={frame}/>
   </div>
   <div style={{position:"absolute",left:100,right:100,bottom:105,zIndex:5,display:"flex",justifyContent:"center",alignItems:"center",minHeight:130,borderRadius:28,background:"linear-gradient(135deg,#17233bef,#0b1225ef)",border:`2px solid ${data.color}80`,boxShadow:`0 18px 55px #0009,0 0 28px ${data.color}25`}}>
